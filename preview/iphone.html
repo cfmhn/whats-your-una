@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone preview · What's Your Una?</title>
+<style>
+  :root{--bg:#ecebe6;--ink:#23281f;--muted:#6b6f66;--line:#d3d1c9;--accent:#3f6b35}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+  header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:#f7f6f2}
+  header h1{font-size:15px;margin:0 8px 0 0}
+  label{display:flex;align-items:center;gap:6px;color:var(--muted)}
+  select,button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+  button:hover,select:hover{border-color:var(--accent)}
+  .size{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+  main{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px}
+  .scaler{transform-origin:center center}
+  .phone{position:relative;background:#1b1b1d;border-radius:var(--r-outer);padding:12px;box-shadow:0 0 0 2px #4a4a4f,0 30px 60px #0003}
+  .screen{position:relative;width:var(--w);height:var(--h);border-radius:var(--r-inner);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .status{flex:none;height:var(--status);display:flex;align-items:center;justify-content:space-between;padding:0 30px;font:600 16px -apple-system,system-ui,sans-serif;background:var(--chrome);color:#000;position:relative}
+  .island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000}
+  .notchless .island{display:none}
+  .icons{display:flex;gap:6px;align-items:center}
+  .icons i{display:block;background:#000;border-radius:2px}
+  iframe{flex:1;width:100%;border:0;display:block;background:#fff}
+  .toolbar{flex:none;height:var(--bottom);background:var(--chrome);border-top:1px solid #0001;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}
+  .url{width:calc(100% - 28px);height:40px;border-radius:12px;background:#fff;box-shadow:0 1px 3px #0002;display:flex;align-items:center;justify-content:center;font:500 15px -apple-system,system-ui,sans-serif;color:#000}
+  .home{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#000;opacity:.85;pointer-events:none}
+  .notchless .home{display:none}
+  .landscape .status{display:none}
+  footer{padding:10px 18px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);background:#f7f6f2}
+</style>
+</head>
+<body>
+<header>
+  <h1>iPhone preview</h1>
+  <label>Model
+    <select id="model">
+      <option value="i17" selected>iPhone 17 (402 × 874)</option>
+      <option value="air">iPhone Air (420 × 912)</option>
+      <option value="p17">iPhone 17 Pro (402 × 874)</option>
+      <option value="pm17">iPhone 17 Pro Max (440 × 956)</option>
+      <option value="se">iPhone SE (375 × 667)</option>
+      <option value="mini">iPhone 13 mini (375 × 812)</option>
+      <option value="std">iPhone 15 / 16 (393 × 852)</option>
+      <option value="plus">iPhone 16 Plus (430 × 932)</option>
+      <option value="pro">iPhone 16 Pro (402 × 874)</option>
+      <option value="max">iPhone 16 Pro Max (440 × 956)</option>
+    </select>
+  </label>
+  <label>Browser
+    <select id="mode">
+      <option value="safari" selected>Safari, bars showing</option>
+      <option value="collapsed">Safari, bars collapsed</option>
+      <option value="none">Full screen (no bars)</option>
+    </select>
+  </label>
+  <button id="rotate">Rotate</button>
+  <button id="reload">Reload</button>
+  <label>Zoom
+    <select id="zoom">
+      <option value="fit" selected>Fit</option>
+      <option value="1">100%</option>
+      <option value=".75">75%</option>
+      <option value=".5">50%</option>
+    </select>
+  </label>
+  <span class="size" id="size"></span>
+</header>
+
+<main><div class="scaler" id="scaler">
+  <div class="phone" id="phone">
+    <div class="screen" id="screen">
+      <div class="status"><span id="clock">9:41</span><div class="island"></div>
+        <span class="icons"><i style="width:17px;height:11px"></i><i style="width:15px;height:11px;border-radius:6px 6px 0 0"></i><i style="width:25px;height:12px;border-radius:4px"></i></span>
+      </div>
+      <iframe id="view" src="../index.html" title="Quiz on iPhone"></iframe>
+      <div class="toolbar" id="toolbar"><div class="url">🔒 whats-your-una</div></div>
+      <div class="home"></div>
+    </div>
+  </div>
+</div></main>
+
+<footer>
+  Sizes are real iPhone CSS viewports, so the phone layout (css/mobile.css) kicks in exactly as on a device.
+  This is a preview, not a simulator: touch, the iPhone camera picker, the share sheet and Safari's own rendering quirks still need a real iPhone or Chrome DevTools' device mode.
+</footer>
+
+<script>
+// width, height, top status bar, Safari bottom bar (shown / collapsed), home-bar inset, corner radius, notch
+const MODELS = {
+  i17:  {w:402, h:874, status:62, bar:[134, 34], inset:34, r:62, island:true},
+  air:  {w:420, h:912, status:62, bar:[134, 34], inset:34, r:62, island:true},
+  p17:  {w:402, h:874, status:62, bar:[134, 34], inset:34, r:62, island:true},
+  pm17: {w:440, h:956, status:62, bar:[134, 34], inset:34, r:62, island:true},
+  se:   {w:375, h:667, status:20, bar:[124, 0],  inset:0,  r:0,  island:false},
+  mini: {w:375, h:812, status:50, bar:[132, 34], inset:34, r:44, island:true},
+  std:  {w:393, h:852, status:59, bar:[134, 34], inset:34, r:55, island:true},
+  plus: {w:430, h:932, status:59, bar:[134, 34], inset:34, r:55, island:true},
+  pro:  {w:402, h:874, status:62, bar:[134, 34], inset:34, r:55, island:true},
+  max:  {w:440, h:956, status:62, bar:[134, 34], inset:34, r:55, island:true}
+};
+const $ = id => document.getElementById(id);
+let landscape = false;
+const wanted = new URLSearchParams(location.search).get("model");
+if (wanted && MODELS[wanted]) document.getElementById("model").value = wanted;
+
+function render(){
+  const m = MODELS[$("model").value], mode = $("mode").value;
+  const w = landscape ? m.h : m.w, h = landscape ? m.w : m.h;
+  const status = landscape ? 0 : m.status;
+  const bottom = mode === "safari" ? (landscape ? 0 : m.bar[0]) : mode === "collapsed" ? m.bar[1] : 0;
+  const s = $("screen").style;
+  s.setProperty("--w", w + "px"); s.setProperty("--h", h + "px");
+  s.setProperty("--status", status + "px"); s.setProperty("--bottom", bottom + "px");
+  s.setProperty("--chrome", mode === "none" ? "#fff" : "#f2f2f4");
+  $("phone").style.setProperty("--r-outer", (m.r ? m.r + 12 : 36) + "px");
+  $("screen").style.setProperty("--r-inner", m.r + "px");
+  $("toolbar").style.display = bottom ? "" : "none";
+  $("toolbar").querySelector(".url").style.display = mode === "safari" ? "" : "none";
+  $("phone").classList.toggle("notchless", !m.island);
+  $("phone").classList.toggle("landscape", landscape);
+  $("size").textContent = `Page viewport: ${w} × ${h - status - bottom}`;
+  fit();
+}
+function fit(){
+  const z = $("zoom").value, sc = $("scaler"), main = sc.parentElement;
+  let k = +z;
+  if (z === "fit") {
+    const p = $("phone");
+    k = Math.min(1, (main.clientWidth - 48) / p.offsetWidth, (main.clientHeight - 48) / p.offsetHeight);
+  }
+  sc.style.transform = `scale(${k})`;
+}
+["model","mode","zoom"].forEach(id => $(id).onchange = render);
+$("rotate").onclick = () => { landscape = !landscape; render(); };
+$("reload").onclick = () => $("view").contentWindow.location.reload();
+addEventListener("resize", fit);
+render();
+</script>
+</body>
+</html>

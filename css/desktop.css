@@ -1,0 +1,98 @@
+/* Wide layout. Loads only on computer-sized screens (see index.html). */
+/* Desktop artboards use the same assets, fonts and palette as mobile. */
+main{width:1440px;height:900px}
+#backdrop.gingham{background-color:#fcfdee;background-size:36px 36px;background-position:9px 9px}
+.sheet,.checking .sheet{inset:98px 120px;display:grid;grid-template-columns:594px 1fr;justify-content:normal;align-items:stretch;border-radius:60px;box-shadow:0 8px 0 #66804427,0 18px 45px #637b3720}
+.copy{position:relative;isolation:isolate;background:var(--oat);align-self:stretch;z-index:1}
+.hero,.photo .hero,.checking .hero{position:relative;inset:auto;width:auto;height:100%;background:linear-gradient(#bfdc9c 0%,#ddebc4 57%,#f4f7cc 92%)}
+.hero::before{background-size:32px 32px;background-position:4px 0;mask-image:linear-gradient(#000 0%,#000c 44%,transparent 86%)}
+.hero::after{background:radial-gradient(ellipse 18px 22px at 0 50%,var(--oat) 96%,transparent 100%) 0 0/20px 44px repeat-y;width:20px;height:100%;top:0;left:-1px;z-index:3}
+.copy h1{position:absolute;inset:0 auto auto 50%;transform:translateX(-50%);font:800 47px/1 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 0;margin:0;color:var(--leaf)}
+.copy h1>svg:first-child{width:100%;height:100%;display:block;fill:currentColor}
+.topline{letter-spacing:-.4px}
+.name{letter-spacing:-1.65px;font-size:58px;filter:drop-shadow(1px 4px 0 var(--berry))}
+.copy p,.copy .tip{position:absolute;left:0;right:0;color:var(--leaf);font:400 25px/1.45 Outfit,sans-serif;letter-spacing:-.45px}
+.pill{height:72px;width:374px;font:600 26px/1 Outfit,sans-serif;gap:17px;letter-spacing:-.22px}
+.pill svg{width:25px;height:25px}
+.back{width:56px;height:56px;left:34px;top:34px}
+.back svg{width:29px;height:29px}
+.hero .table,.checking .table{position:absolute;inset:auto 0 0;height:135px;background:#fed8a0;border-top:4px solid #efb864;box-shadow:inset 0 5px #ffe6b4,inset 0 -5px #f4c48b}
+.table svg{display:block;width:100%;height:100%}
+.hero .shadow,.checking .table::after{position:absolute;border-radius:100%;background:#b2824378}
+/* Welcome */
+.welcome h1{top:36px;width:538px;height:297px}
+.welcome .name{font-size:106px;letter-spacing:-2.3px}
+.welcome .copy p{top:354px}
+.welcome .pill{top:482px}
+.skip{position:absolute;left:56px;right:56px;top:574px;font:500 20px/54px Outfit,sans-serif;letter-spacing:-.34px;color:var(--leaf);text-decoration:none}
+.skip span,.again{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.welcome .pearl{width:635px;position:absolute;bottom:26px;left:calc(50% + 8px);transform:translateX(-50%);image-rendering:pixelated}
+.welcome .shadow{width:460px;height:77px;bottom:38px;left:80px}
+.welcome .hero>svg{width:610px;height:544px;position:absolute;left:0;top:8px}
+/* Photo capture and review */
+.add h1{top:70px;width:538px;height:257px}
+.add .copy p{top:328px;font-size:23px}
+.add .primary{top:416px}
+.add .secondary{top:506px;background:transparent;border:2.5px solid var(--leaf);color:var(--leaf)}
+.add .mug{width:504px;position:absolute;left:69px;top:93px;aspect-ratio:1;filter:drop-shadow(2px 11px 0 #64823c29)}
+.add .mug img{width:100%;height:100%;image-rendering:pixelated}
+.add .frame{position:absolute;inset:28.64% auto auto 12.25%;width:59.6%;height:59.6%;display:grid;place-items:center}
+.add .target{position:absolute;inset:0;width:100%;height:100%}
+.add .pixel-camera{width:107px;height:auto;position:relative;top:-2px}
+.add .ornaments{position:absolute;left:9px;top:42px;width:100%;height:auto}
+.photo .head,.checking .head{width:352px;height:168px;top:116px;transform:translateX(-50%) scale(1.55);transform-origin:50% 0}
+.photo .tip{top:379px}
+.photo .pill{top:513px}
+.photo .print{left:91px;top:121px;width:445px;height:462px;border-width:13px 13px 28px;border-radius:44px;box-shadow:0 10px 0 #51702c2b}
+.photo .print img{border-radius:31px}
+.photo .ribbon{top:58px;right:51px;width:149px}
+.photo .hero>.spark,.checking .hero>.spark{zoom:1.70}
+.photo .hero>.spark{margin:36px 0 0 6px}
+/* One row per question, with consistent selected states */
+.question .back{left:121px;top:67px}
+.question .step{top:61px;font-size:22px;line-height:32px}
+.question .dashes{top:107px;gap:10px}
+.question .dashes i{width:70px;height:9px}
+.question h1{top:186px;font-size:72px;letter-spacing:-1.9px;line-height:1}
+.question h1 span{display:inline;font-size:76px;line-height:1;letter-spacing:-2px;text-shadow:2px 5px var(--oat)}
+.bookends{width:838px;position:absolute;left:50%;transform:translateX(-50%);top:224px}
+.drinks .bookends{width:773px}
+.bookends .spark{position:absolute;left:0!important;top:3px!important;transform:scale(1.72);transform-origin:0 0}
+.bookends .spark:last-child{left:auto!important;right:22px;top:-10px!important}
+.question .choices{display:flex;justify-content:center;inset:335px 0 auto;gap:25px}
+.question .option{box-sizing:border-box;width:269px;height:306px;padding:0;display:flex;flex-direction:column;gap:9px;align-items:center;justify-content:center;border-radius:39px;border-width:3px;box-shadow:0 7px 0 #61793736}
+.question .option[aria-pressed=true]{box-shadow:0 7px 0 var(--leaf)}
+.question .option .tile{width:177px}
+.question .option .label{font:600 27px/1.12 Outfit,sans-serif;letter-spacing:-.4px;display:flex;align-items:center;justify-content:center}
+.question .option .hint{font-size:19px}
+.question .option .tick{position:absolute;top:18px;right:18px;width:33px;height:33px}
+.question .tick svg{width:19px;height:19px}
+.question .option[aria-pressed=false] .tick{display:none}
+.question .pill{top:732px;width:354px}
+.drinks .option{width:298px}
+.drinks .choices{gap:31px}
+/* Checking */
+.checking .head{top:182px}
+.checking .loading{top:459px;gap:21px}
+.checking .loading svg{width:37px;height:37px}
+.checking .table::after{left:164px;top:41px;width:296px;height:40px}
+.checking .bowl{width:558px;left:36px;top:151px;filter:drop-shadow(0 8px 0 #60482528)}
+/* Product results */
+.result{display:grid;align-content:center;justify-content:center;grid-template-columns:628px 500px;column-gap:82px}
+.result .product{position:relative;height:716px;isolation:isolate}
+.result h1{position:relative;top:-8px;font-size:40px}
+.result h1 svg{margin:auto;width:586px;height:auto}
+.result .reveal{width:390px;left:50%;transform:translateX(-50%) scale(1.72);transform-origin:top center;top:134px}
+.result h2{position:absolute;top:536px;font-size:96px;letter-spacing:-2.4px;text-shadow:2px 6px var(--oat)}
+.result p{position:absolute;top:653px;font-size:24px;letter-spacing:-.5px}
+.result .data,.hoji.result .data{position:relative;inset:auto;height:562px;align-self:center;border-radius:45px;overflow:hidden;box-shadow:0 7px 0 #3e33271d,0 16px 42px #3e33270f}
+.result .ratings,.hoji.result .ratings{height:246px;border-radius:0;padding:27px 43px 30px}
+.result .rating{font-size:25px;height:36px;letter-spacing:-.4px}
+.result .blossoms{gap:8px}
+.result .floret{width:33px;height:33px}
+.result .pill,.hoji.result .pill{width:412px;height:70px;top:284px;font-size:26px}
+.result .share-action,.hoji.result .share-action{top:373px;border-width:2.5px}
+.result .again,.hoji.result .again{top:467px;font-size:21px;line-height:54px}
+.hoji.result .ratings{padding-top:40px;padding-bottom:40px}
+br.phone-only{display:none}
+.concept{top:648px;font-size:15px}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's Your Una?</title>
+<meta name="description" content="There's a tea that's so you. Two quick questions, and we'll introduce you.">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="css/una.css">
+<link rel="stylesheet" href="css/mobile.css" media="not all and (min-width:900px) and (min-height:500px) and (min-aspect-ratio:1/1)">
+<link rel="stylesheet" href="css/desktop.css" media="(min-width:900px) and (min-height:500px) and (min-aspect-ratio:1/1)">
+</head>
+<body>
+
+<!-- Shared icons. Each one is drawn once here and reused below. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="shine" d="M-1.5 -12h3v6h3v3H8v2h3v2H8v2H4.5v3h-3v6h-3V6h-3V3H-8V1h-3v-2h3v-2h3.5v-3h3Z"/>
+<path id="heart" d="M2 0H7V2H9V0H14V2H16V8H14V10H12V12H10V14H9V15H7V14H6V12H4V10H2V8H0V2H2Z"/>
+<symbol id="arrow" viewBox="0 0 22 22" fill="currentColor"><path d="M9 1H13V4H16V7H19V9H22V13H19V15H16V18H13V21H9V17H12V14H15V13H0V9H15V8H12V5H9Z"/></symbol>
+<symbol id="check" viewBox="0 0 15 15" fill="currentColor"><path d="M1 6H4V8H6V10H7V8H9V6H11V4H14V7H12V9H10V11H8V13H5V11H3V9H1Z"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2H16V4H18V6H22V8H24V20H22V22H2V20H0V8H2V6H6V4H8Z M9 4H15V6H16V8H22V20H2V8H8V6H9Z"/><path fill-rule="evenodd" d="M10 9H14V10H16V12H17V16H16V18H14V19H10V18H8V16H7V12H8V10H10Z M10 11H14V12H15V16H14V17H10V16H9V12H10Z"/></symbol>
+<symbol id="gallery" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 2H22V4H24V20H22V22H2V20H0V4H2Z M2 4H22V20H2Z"/><path d="M5 7H9V11H5Z M2 17H4V15H6V13H8V15H10V16H12V14H14V12H16V10H18V12H20V14H22V17H20V15H18V13H16V15H14V17H12V19H10V18H8V16H6V18H4V20H2Z"/></symbol>
+<symbol id="upload" viewBox="0 0 22 22" fill="currentColor"><path d="M10 0h2v2h2v2h2v2h2v2h-4V6h-2v8h-2V6H8v2H4V6h2V4h2V2h2z M1 11h3v8h14v-8h3v9h-2v2H3v-2H1z"/></symbol>
+<g id="flower" stroke-width="1.14" stroke-linejoin="round"><path d="M11.65 11.65 C10.75 9.45 8.83 6.4 9 4.05 C9.25 -0.1 14.97 -0.1 15.05 4.18 C15.15 6.48 13.16 9.62 12.3 11.65 L12 12Z" transform="rotate(36 12 12)"/><path d="M11.65 11.65 C10.75 9.45 8.83 6.4 9 4.05 C9.25 -0.1 14.97 -0.1 15.05 4.18 C15.15 6.48 13.16 9.62 12.3 11.65 L12 12Z" transform="rotate(108 12 12)"/><path d="M11.65 11.65 C10.75 9.45 8.83 6.4 9 4.05 C9.25 -0.1 14.97 -0.1 15.05 4.18 C15.15 6.48 13.16 9.62 12.3 11.65 L12 12Z" transform="rotate(180 12 12)"/><path d="M11.65 11.65 C10.75 9.45 8.83 6.4 9 4.05 C9.25 -0.1 14.97 -0.1 15.05 4.18 C15.15 6.48 13.16 9.62 12.3 11.65 L12 12Z" transform="rotate(252 12 12)"/><path d="M11.65 11.65 C10.75 9.45 8.83 6.4 9 4.05 C9.25 -0.1 14.97 -0.1 15.05 4.18 C15.15 6.48 13.16 9.62 12.3 11.65 L12 12Z" transform="rotate(324 12 12)"/><circle cx="12" cy="12" r="1.14" stroke="none" fill="currentColor"/></g>
+<clipPath id="half"><path d="M0 0H12V24H0Z"/></clipPath>
+</defs></svg>
+
+<div id="app"><div id="stage"><div id="backdrop"></div>
+
+<!-- 1. WELCOME -->
+<main id="welcome" class="welcome" data-backdrop="gingham">
+  <section class="sheet">
+    <div class="copy">
+      <h1 aria-label="What's Your Una?"><svg width="352" height="194" viewBox="0 0 352 194" aria-hidden="true">
+        <defs><path id="arc-welcome" d="M15 85Q176 47 337 85"/></defs>
+        <text class="topline"><textPath href="#arc-welcome" startOffset="50%" text-anchor="middle">What's Your</textPath></text>
+        <text class="name" x="172" y="163" rotate="-5 -2 3 10" text-anchor="middle">Una?</text>
+        <g shape-rendering="crispEdges"><use href="#shine" transform="translate(30 120) scale(.8)" fill="var(--bow)"/><use href="#heart" transform="translate(308 111)" fill="var(--sky)"/></g>
+      </svg></h1>
+      <p>There's a tea that's so you. <br class="wide-only">Two quick <br class="phone-only">questions, and we'll introduce you.</p>
+      <button class="pill" data-go="photo">Find my Una<svg width="22" height="22" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <a class="skip" href="#craving">No cup yet? <span>Skip to the questions</span></a>
+      <small class="concept">Concept, not affiliated with Una Matcha</small>
+    </div>
+    <div class="hero">
+      <div class="table"><svg viewBox="0 0 360 51" preserveAspectRatio="none" fill="none" stroke-linecap="square" stroke-width="2" shape-rendering="crispEdges">
+  <path d="M0 10h44 M21 17h11 M0 29h16 M28 39h38 M13 39h6 M55 47h35 M331 12h28 M305 32h44 M319 39h14 M273 44h19 M353 27h9" stroke="#e9b677"/>
+  <path d="M0 19h14 M24 25h30 M5 34h14 M29 46h14 M320 19h18 M345 24h14 M303 36h12 M346 44h18" stroke="#ffeabc"/>
+  </svg></div>
+      <div class="shadow"></div>
+      <img class="pearl" src="images/welcome-base.webp" alt="A small pearl whisking matcha beside an iced latte.">
+      <img class="pearl whisk" src="images/welcome-whisk.webp" alt="">
+      <svg viewBox="0 0 352 304" fill="#FFF9E8" shape-rendering="crispEdges" aria-hidden="true"><use href="#shine" transform="translate(60 82) scale(1.03)"/><use href="#shine" transform="translate(293 112) scale(.9)"/></svg>
+    </div>
+  </section>
+</main>
+
+<!-- 2. ADD PHOTO -->
+<main id="photo" class="add" data-backdrop="gingham" hidden>
+  <section class="sheet">
+    <div class="copy">
+      <h1 aria-label="Show us your cup!"><svg width="352" height="168" viewBox="0 0 352 168" aria-hidden="true">
+        <defs><path id="arc-photo" d="M25 85Q176 45 327 85"/></defs>
+        <text class="topline"><textPath href="#arc-photo" startOffset="50%" text-anchor="middle">Show us</textPath></text>
+        <text class="name" x="174" y="123" rotate="-5 -3 -1 1 0 -2 1 3 7" text-anchor="middle">your cup!</text>
+        <g shape-rendering="crispEdges"><use href="#shine" transform="translate(28 103) scale(.79)" fill="var(--bow)"/><use href="#heart" transform="translate(312 89)" fill="var(--sky)"/></g>
+      </svg></h1>
+      <button class="back" data-back aria-label="Back"><svg width="25" height="25" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <p id="photo-note" role="status">Messy foam? Extra ice? We love it already.</p>
+      <button class="pill primary" id="take"><svg width="24" height="24" aria-hidden="true"><use href="#camera"/></svg><span>Take a photo</span></button>
+      <button class="pill secondary" id="choose"><svg width="24" height="24" aria-hidden="true"><use href="#gallery"/></svg>Choose a photo</button>
+      <small class="concept">Your photo stays on your device.</small>
+      <input type="file" id="camera-file" accept="image/*" capture="environment" hidden>
+      <input type="file" id="photo-file" accept="image/*" hidden>
+    </div>
+    <div class="hero">
+      <svg class="ornaments" width="360" height="363" viewBox="0 0 360 363" fill="#fffef1" shape-rendering="crispEdges" aria-hidden="true"><use href="#shine" transform="translate(263 68) scale(1.04)"/><use href="#shine" transform="translate(279 48) scale(.5)"/><use href="#shine" transform="translate(35 119) scale(.84)"/><use href="#shine" transform="translate(308 282) scale(.87)"/></svg>
+      <div class="mug">
+        <img src="images/cup-frame.webp" alt="">
+        <div class="frame">
+          <svg class="target" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="86" fill="none" stroke="#7d9049" stroke-dasharray="7.2 8.24" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="pixel-camera" viewBox="0 0 32 28" shape-rendering="crispEdges">
+<g fill="#345932">
+<path d="M10 1H22V3H24V6H30V8H32V25H30V27H2V25H0V8H2V6H8V3H10Z"/>
+<path d="M3 3H7V6H3Z"/>
+</g>
+<path d="M12 3H20V5H22V8H29V9H30V24H29V25H3V24H2V9H3V8H10V5H12Z" fill="#FFF9e8"/>
+<path d="M2 12H30V24H29V25H3V24H2Z" fill="#B5CF6E"/>
+<path d="M2 22H30V24H29V25H3V24H2Z" fill="#92AC58"/>
+<path d="M25 9H28V11H25Z" fill="#ed8394"/>
+<path d="M13 8H19V9H21V11H23V13H24V19H23V21H21V23H19V24H13V23H11V21H9V19H8V13H9V11H11V9H13Z" fill="#345932"/>
+<path d="M13 10H19V11H21V13H22V19H21V21H19V22H13V21H11V19H10V13H11V11H13Z" fill="#FFF9E8"/>
+<path d="M14 12H18V13H19V14H20V18H19V19H18V20H14V19H13V18H12V14H13V13H14Z" fill="#345932"/>
+<path d="M14 13H16V15H14Z" fill="#FFF9E8"/>
+</svg>
+          <video class="live" id="live" muted playsinline hidden></video>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 3. YOUR CUP. The words change with the photo: see PHOTO_MESSAGES in js/content.js -->
+<main id="cup" class="photo" data-backdrop="gingham" hidden>
+  <section class="sheet">
+    <div class="copy">
+      <h1 class="head" id="cup-title"><svg width="352" height="168" viewBox="0 0 352 168" aria-hidden="true">
+        <defs><path id="arc-cup" d="M25 85Q176 45 327 85"/></defs>
+        <text class="line-one"><textPath id="cup-line-1" href="#arc-cup" startOffset="50%" text-anchor="middle">So green,</textPath></text>
+        <text class="line-two" id="cup-line-2" x="174" y="122" font-size="51" text-anchor="middle" rotate="-4 -3 -2 -1 0 1 -3 -2 -1 2 4 5">so dreamy!</text></svg>
+        <svg class="spark" width="1" height="1" style="left:23px;top:99px" aria-hidden="true" fill="var(--bow)" shape-rendering="crispEdges"><use href="#shine" transform="scale(0.74)"/></svg><svg class="spark" width="1" height="1" style="left:312px;top:93px" aria-hidden="true" fill="var(--sky)" shape-rendering="crispEdges"><use href="#heart" transform="scale(1)"/></svg></h1>
+      <p class="tip"><strong>Una tip:</strong> <span id="cup-tip">sift your powder first<br>for a smoother cup.</span></p>
+      <button class="pill" data-go="craving">Now, find my Una<svg width="22" height="22" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="hero">
+      <div class="print"><img id="cup-photo" alt="Your cup"></div>
+      <span class="tile ribbon" style="--x:2;--y:2"><img src="images/quiz-icons.webp" alt=""></span>
+      <svg class="spark" width="1" height="1" style="left:23px;top:116px" aria-hidden="true" fill="var(--oat)" shape-rendering="crispEdges"><use href="#shine" transform="scale(0.94)"/></svg><svg class="spark" width="1" height="1" style="left:343px;top:252px" aria-hidden="true" fill="var(--oat)" shape-rendering="crispEdges"><use href="#shine" transform="scale(0.8)"/></svg><svg class="spark" width="1" height="1" style="left:337px;top:272px" aria-hidden="true" fill="var(--oat)" shape-rendering="crispEdges"><use href="#shine" transform="scale(0.38)"/></svg>
+    </div>
+  </section>
+</main>
+
+<!-- 4. QUESTION 1. Each data-answer is matched to a tea in js/content.js -->
+<main id="craving" class="question flavors" hidden>
+  <button class="back" data-back aria-label="Back"><svg width="25" height="25" aria-hidden="true"><use href="#arrow"/></svg></button>
+  <div class="step">1 of 2</div><div class="dashes" aria-hidden="true"><i class="done"></i><i></i></div>
+  <h1>What are you <span>craving?</span></h1>
+  <div class="bookends"><svg class="spark" width="1" height="1" style="left:56px;top:179px" aria-hidden="true" fill="var(--bow)" shape-rendering="crispEdges"><use href="#shine" transform="scale(0.8)"/></svg><svg class="spark" width="1" height="1" style="left:320px;top:165px" aria-hidden="true" fill="var(--sky)" shape-rendering="crispEdges"><use href="#heart" transform="scale(1.05)"/></svg></div>
+  <div class="choices">
+      <button class="option" data-answer="nutty" aria-pressed="false"><span class="tile" style="--x:0;--y:0"><img src="images/quiz-icons.webp" alt=""></span><span class="label">Nutty</span><span class="hint">Toasty and cozy</span><span class="tick" aria-hidden="true"><svg width="15" height="15"><use href="#check"/></svg></span></button>
+      <button class="option" data-answer="savory" aria-pressed="false"><span class="tile" style="--x:1;--y:0"><img src="images/quiz-icons.webp" alt=""></span><span class="label">Savory</span><span class="hint">Deep and full of umami</span><span class="tick" aria-hidden="true"><svg width="15" height="15"><use href="#check"/></svg></span></button>
+      <button class="option" data-answer="rich" aria-pressed="false"><span class="tile" style="--x:2;--y:0"><img src="images/quiz-icons.webp" alt=""></span><span class="label">Rich and smooth</span><span class="hint">Bold, but gentle</span><span class="tick" aria-hidden="true"><svg width="15" height="15"><use href="#check"/></svg></span></button>
+      <button class="option" data-answer="roasty" aria-pressed="false"><span class="tile" style="--x:0;--y:1"><img src="images/quiz-icons.webp" alt=""></span><span class="label">Roasty</span><span class="hint">Warm and a little smoky</span><span class="tick" aria-hidden="true"><svg width="15" height="15"><use href="#check"/></svg></span></button>
+  </div>
+  <button class="pill" data-go="drink" disabled>Next<svg width="22" height="22" aria-hidden="true"><use href="#arrow"/></svg></button>
+</main>
+
+<!-- 5. QUESTION 2 -->
+<main id="drink" class="question drinks" hidden>
+  <button class="back" data-back aria-label="Back"><svg width="25" height="25" aria-hidden="true"><use href="#arrow"/></svg></button>
+  <div class="step">2 of 2</div><div class="dashes" aria-hidden="true"><i class="done"></i><i class="done"></i></div>
+  <h1>How do you <span>take it?</span></h1>
+  <div class="bookends"><svg class="spark" width="1" height="1" style="left:63px;top:179px" aria-hidden="true" fill="var(--bow)" shape-rendering="crispEdges"><use href="#shine" transform="scale(0.8)"/></svg><svg class="spark" width="1" height="1" style="left:309px;top:165px" aria-hidden="true" fill="var(--sky)" shape-rendering="crispEdges"><use href="#heart" transform="scale(1.05)"/></svg></div>
+  <div class="choices">
+      <button class="option" data-answer="milk" aria-pressed="false"><span class="tile" style="--x:1;--y:1"><img src="images/quiz-icons.webp" alt=""></span><span class="label">With milk</span><span class="tick" aria-hidden="true"><svg width="15" height="15"><use href="#check"/></svg></span></button>
+      <button class="option" data-answer="water" aria-pressed="false"><span class="tile" style="--x:2;--y:1"><img src="images/quiz-icons.webp" alt=""></span><span class="label">With water</span><span class="tick" aria-hidden="true"><svg width="15" height="15"><use href="#check"/></svg></span></button>
+      <button class="option" data-answer="both" aria-pressed="false"><span class="tile" style="--x:0;--y:2"><img src="images/quiz-icons.webp" alt=""></span><span class="label">Depends on my mood</span><span class="tick" aria-hidden="true"><svg width="15" height="15"><use href="#check"/></svg></span></button>
+  </div>
+  <button class="pill" data-go="checking" disabled>Meet my Una<svg width="22" height="22" aria-hidden="true"><use href="#arrow"/></svg></button>
+</main>
+
+<!-- 6. CHECKING -->
+<main id="checking" class="checking" data-backdrop="gingham" hidden>
+  <section class="sheet">
+    <div class="copy">
+      <h1 class="head" aria-label="Whisking up your match"><svg width="352" height="168" viewBox="0 0 352 168" aria-hidden="true">
+        <defs><path id="arc-checking" d="M25 85Q176 45 327 85"/></defs>
+        <text class="line-one"><textPath href="#arc-checking" startOffset="50%" text-anchor="middle">Whisking up</textPath></text>
+        <text class="line-two" x="174" y="121" font-size="41" text-anchor="middle" rotate="-4 -3 -2 -1 0 1 -3 -2 -1 2 4 5">your match...</text></svg>
+        <svg class="spark" width="1" height="1" style="left:23px;top:99px" aria-hidden="true" fill="var(--bow)" shape-rendering="crispEdges"><use href="#shine" transform="scale(0.74)"/></svg><svg class="spark" width="1" height="1" style="left:312px;top:93px" aria-hidden="true" fill="var(--sky)" shape-rendering="crispEdges"><use href="#heart" transform="scale(1)"/></svg></h1>
+      <div class="loading" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--stripe)"><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="3" fill="var(--stripe)"/><circle cx="12" cy="12" r="2.1" fill="var(--oat)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--matcha)"><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="3" fill="var(--matcha)"/><circle cx="12" cy="12" r="2.1" fill="var(--oat)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--bow)"><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.35" rx="3.75" ry="5.6" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="3" fill="var(--bow)"/><circle cx="12" cy="12" r="2.1" fill="var(--oat)"/></svg></div>
+    </div>
+    <div class="hero">
+      <div class="table"><svg viewBox="0 0 360 51" preserveAspectRatio="none" fill="none" stroke-linecap="square" stroke-width="2" shape-rendering="crispEdges">
+  <path d="M0 10h44 M21 17h11 M0 29h16 M28 39h38 M13 39h6 M55 47h35 M331 12h28 M305 32h44 M319 39h14 M273 44h19 M353 27h9" stroke="#e9b677"/>
+  <path d="M0 19h14 M24 25h30 M5 34h14 M29 46h14 M320 19h18 M345 24h14 M303 36h12 M346 44h18" stroke="#ffeabc"/>
+  </svg></div>
+      <span class="tile bowl" style="--x:1;--y:2"><img src="images/quiz-icons.webp" alt=""></span>
+      <svg class="spark" width="1" height="1" style="left:54px;top:157px" aria-hidden="true" fill="var(--oat)" shape-rendering="crispEdges"><use href="#shine" transform="scale(0.93)"/></svg><svg class="spark" width="1" height="1" style="left:265px;top:117px" aria-hidden="true" fill="var(--oat)" shape-rendering="crispEdges"><use href="#shine" transform="scale(1.05)"/></svg><svg class="spark" width="1" height="1" style="left:281px;top:95px" aria-hidden="true" fill="var(--oat)" shape-rendering="crispEdges"><use href="#shine" transform="scale(0.52)"/></svg>
+    </div>
+  </section>
+</main>
+
+<!-- 7. RESULT. Filled in by js/app.js with the matching tea from js/content.js -->
+<main id="result" class="result" hidden></main>
+
+</div></div>
+
+<!-- 8. SHARE -->
+<dialog id="share" aria-label="Share my Una">
+  <picture><source id="share-wide" media="(min-width:900px) and (min-height:500px) and (min-aspect-ratio:1/1)"><img id="share-tall" alt=""></picture>
+  <div class="row">
+    <button class="pill" id="share-send"><svg width="22" height="22" aria-hidden="true"><use href="#upload"/></svg>Share</button>
+    <a class="pill outline" id="share-save" download>Save image</a>
+  </div>
+  <button class="close" id="share-close">Back to my Una</button>
+</dialog>
+
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
