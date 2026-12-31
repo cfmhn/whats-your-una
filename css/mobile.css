@@ -1,36 +1,53 @@
-/* Phone layout. Loads only on phones and narrow windows (see index.html). */
-.copy,.product,.bookends{display:contents}
-br.wide-only{display:none}
+/* Phone layout. Loads only on phones and narrow windows (see index.html).
+   Picture on top, words and buttons below, within reach of a thumb.
+   Everything shares one centre line, with the same side margins on every screen. */
 
-/* Welcome and Add photo */
-.welcome h1,.add h1{position:absolute;top:5px;width:352px;left:50%;transform:translateX(-50%);font:800 47px/1 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 0}
-.welcome h1{height:194px}
-.add h1{height:168px}
-.welcome h1 svg,.add h1 svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible;fill:var(--leaf)}
-.topline{letter-spacing:-.4px}
-.welcome .name{letter-spacing:-2.3px;font-size:106px;filter:drop-shadow(1px 4.5px 0 var(--berry))}
-.add .name{letter-spacing:-1.65px;font-size:58px;filter:drop-shadow(1px 4px 0 var(--berry))}
-.welcome .hero{top:200px;height:345px}
-.add .hero{top:172px;height:363px}
-.welcome p,.add p{position:absolute;left:0;right:0;letter-spacing:-.36px}
-.welcome p{top:563px}
-.add p{top:558px;font-size:18px;line-height:1.5}
-.welcome .table{position:absolute;inset:auto 0 0;height:68px;background-color:#fed8a0;border-top:2px solid #efb864;box-shadow:inset 0 3px #ffe6b4,inset 0 -3px #f4c48b}
-.welcome .table svg{width:100%;height:100%;position:absolute;inset:0}
-.welcome .pearl{position:absolute;width:360px;height:auto;bottom:1px;left:calc(50% + 2px);image-rendering:pixelated;transform:translateX(-50%)}
-.welcome .shadow{position:absolute;bottom:10px;left:48px;width:264px;height:43px;background:#b2824378;border-radius:100%}
-.welcome .hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.welcome .pill{top:645px;font-size:24px}
-.skip{position:absolute;left:10px;right:10px;top:720px;font:500 16.5px/50px Outfit,sans-serif;text-decoration:none;letter-spacing:-.32px;color:var(--leaf)}
-.skip span{text-decoration:underline;text-underline-offset:3px}
-.concept{bottom:12px}
+/* Picture screens: Add photo, Your cup, Checking and Result */
+.scene{display:flex;flex-direction:column;padding:0 var(--side)}
+.scene .art{order:-1;flex:1;min-height:0;align-items:center;padding:var(--space-8) 0 var(--space-3)}
+.scene .art::before{inset:-2880px -2880px 0}
+.scene .title{padding-top:var(--space-3)}
+.scene .lead{padding:var(--space-2) 0 var(--space-3)}
+.scene .btn+.btn{margin-top:var(--space-1)}
+.scene .note{padding:var(--space-2) 0}
+.photo .art{clip-path:inset(-2880px -2880px 0)} /* Keeps the pour off the heading. overflow:hidden would cut the sky too. */
+.mug{height:min(100%,304px)}
+.cup .art{display:grid;grid-template-rows:minmax(var(--space-8),1fr) minmax(0,352px) minmax(var(--space-3),1fr);justify-items:center;padding:0} /* The print is centred, and clear of the top buttons */
+.print{grid-row:2;height:100%}
+.cup .btn{margin-bottom:var(--space-1)}
+.cup .link{margin-bottom:var(--space-1)}
+.checking .pearl{height:min(100%,296px)}
+.loading{padding:var(--space-1) 0 var(--space-5)}
 
-.ornaments{position:absolute;inset:0;pointer-events:none}
-.mug{position:absolute;left:38px;top:32px;width:302px;height:302px;filter:drop-shadow(1px 6px 0 #64823c29)}
-.mug img{width:100%;height:100%;image-rendering:pixelated}
-.frame{position:absolute;width:180px;height:180px;left:37px;top:86.5px;display:grid;place-items:center}
-.target{position:absolute;inset:0;width:100%;height:100%}
-.pixel-camera{width:64px;height:56px;position:relative;top:-1px}
-.add .back{left:14px;top:16px}
-.add .primary{top:615px}
-.add .secondary{top:692px;border:2px solid var(--leaf);background:var(--oat);color:var(--leaf);height:60px}
+/* Questions */
+.question{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 var(--side)}
+.question .step{height:72px;display:grid;place-items:center}
+.question .title{padding:var(--space-3) 0}
+.choices{padding:var(--space-3) 0;gap:var(--space-2)}
+.choices::before{inset:0 -2880px}
+.flavors .choices{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,216px);align-content:center}
+.flavors .option{padding:0 var(--space-1)}
+.flavors .tile{height:min(50%,120px)}
+.flavors .hint{min-height:2.5em} /* Room for two lines on every card, so all labels line up */
+.drinks .choices{align-content:center;grid-auto-rows:minmax(0,128px)}
+.drinks .option{padding:0 var(--space-7) 0 var(--space-2)}
+.drinks .tile{width:88px}
+.drinks .label{font-size:var(--text-l)}
+.question .btn{margin:var(--space-2) 0 var(--space-3)}
+
+/* Welcome */
+.stand{flex:0 1 312px}
+.welcome .lead{padding:var(--space-2) 0 var(--space-3);font-size:var(--text-s);white-space:nowrap}
+
+/* Result */
+.result .art{padding:var(--space-2) 0}
+.result .tin{height:min(100%,336px)}
+.result .eyebrow{padding-top:var(--space-2)}
+.result .title{padding:0;font-size:var(--title-s);line-height:1.05}
+.result .lead{padding:0;font-size:var(--text-s);line-height:1.4}
+.result .scores{margin:var(--space-1) 0 var(--space-2)}
+.result .score{height:28px}
+.result .link{min-height:48px}
+
+/* Share: on short phones the card shrinks, so it stays clear of the sound button */
+#share picture img{max-height:calc(100dvh - 272px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}

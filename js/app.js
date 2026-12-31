@@ -26,48 +26,69 @@ function show() {
   if (!screen || name === "result") return swap("welcome");
 
   clearTimeout(checkingTimer);
+  Sound.hush();
   stopCamera();
   if ($("share").open) $("share").close();
   if (tea) drawResult(tea);
+  if (name === "photo") cupWhisk.replay();
   if (name === "cup") drawCup();
   if (name === "checking") {
+    Sound.play("whisk");
     checkingTimer = setTimeout(() => swap("result-" + MATCHES[answers.craving]), CHECKING_TIME);
   }
 
   screens.forEach((s) => { s.hidden = s !== screen; });
-  const backdrop = $("backdrop");
-  backdrop.className = screen.dataset.backdrop || "";
-  // Question and result screens carry a plain colour out to the window's edges.
-  backdrop.style.backgroundColor = tea ? "var(--theme)" : "";
-  if (tea) backdrop.classList.add(tea);
   document.title = tea ? `My Una is ${TEAS[tea].name}` : "What's Your Una?";
   fit();
   scrollTo(0, 0);
   const title = screen.querySelector("h1");
   title.tabIndex = -1;
   if (show.ready) title.focus({ preventScroll: true });
+  if (tea) Sound.play("chime");
   show.ready = true;
 }
 
 /* ---------- Fitting the design to the window ----------
    The screens keep their design sizes (390 x 844 or 1440 x 900)
-   and are scaled as one piece. */
+   and are scaled as one piece. On phones each screen fills the window,
+   down to its least height (data-fluid in index.html), so nothing shrinks. */
 
-const wide = matchMedia(document.querySelector('link[href="css/desktop.css"]').media);
+const layout = (file) => matchMedia(document.querySelector(`link[href="css/${file}.css"]`).media);
+const wide = layout("desktop"), sideways = layout("landscape");
 
 function fit() {
-  const [w, h] = wide.matches ? [1440, 900] : [390, 844];
-  const winW = document.documentElement.clientWidth, winH = innerHeight;
-  const byWidth = winW / w;
-  // Short phone screens shrink a little, then scroll, so text stays readable.
-  const smallest = wide.matches ? 0 : 0.86 * Math.min(1, byWidth);
-  const scale = Math.min(byWidth, Math.max(winH / h, smallest), 1.4);
+  // Colours fill the whole window. Words and buttons keep clear of notches and browser bars.
+  const safe = getComputedStyle($("safe"));
+  const [above, right, below, left] = ["Top", "Right", "Bottom", "Left"].map((side) => parseFloat(safe["padding" + side]));
+  const fullH = $("safe").offsetHeight;
+  const winW = document.documentElement.clientWidth - left - right, winH = fullH - above - below;
+  const size = document.querySelector("main:not([hidden])")?.dataset ?? {};
+  let w, h, scale;
+  if (sideways.matches) {
+    // A phone on its side: fills the window, and shrinks a little before it scrolls.
+    const least = Number(size.short);
+    scale = Math.min(winW / 560, Math.max(0.8, Math.min(1.1, winH / least)));
+    w = Math.min(900, winW / scale);
+    h = Math.max(least, winH / scale);
+  } else {
+    [w, h] = wide.matches ? [1440, 900] : [390, 844];
+    // Welcome does the same on computers (data-wide): its pearl shrinks before anything else.
+    const least = Number(wide.matches ? size.wide : size.fluid);
+    scale = Math.min(winW / w, Math.max(winH / h, !least ? 0 : wide.matches ? Math.min(1, winH / least) : 1), 1.4);
+    if (least) h = Math.max(least, winH / scale);
+  }
   const stage = $("stage");
   stage.style.width = w + "px";
   stage.style.height = h + "px";
-  const left = Math.max(0, (winW - w * scale) / 2), top = Math.max(0, (winH - h * scale) / 2);
-  stage.style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
-  $("app").style.height = Math.max(winH, h * scale) + "px";
+  const x = left + Math.max(0, (winW - w * scale) / 2), y = above + Math.max(0, (winH - h * scale) / 2);
+  stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  // On very wide windows the colours reach past the stage. Your cup uses this to stay in the middle of each colour.
+  stage.style.setProperty("--spare", Math.max(0, (winW / scale - w) / 2) + "px");
+  $("app").scrollTop = 0; // The browser jumps to #photo and the rest by itself. That would slide them under the notch.
+  // The share window isn't scaled, so its sound button copies the place and size of this one.
+  const corner = wide.matches ? [w - 96, 32] : [w - 64, 8];
+  $("share").style.setProperty("--sound-place", `translate(${x + corner[0] * scale}px, ${y + corner[1] * scale}px) scale(${scale})`);
+  $("app").style.height = Math.max(fullH, above + h * scale + below) + "px";
 }
 
 /* ---------- Photo ----------
@@ -77,12 +98,22 @@ const NOTE = $("photo-note").textContent;
 const note = (text) => { $("photo-note").textContent = text; };
 let stream = null;
 
+// The moving cup (js/cup-whisk.js). It steps aside while the live camera is in the cup.
+const mug = $("photo").querySelector(".mug");
+const cupWhisk = startCupWhisk(mug);
+
+function whiskCup(on) {
+  if (on) cupWhisk.resume(); else cupWhisk.pause();
+  mug.classList.toggle("whisking", on); // Hides the still camera icon and dashed circle.
+}
+
 function stopCamera() {
   camera.request++;
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
   $("live").hidden = true;
   $("live").srcObject = null;
+  whiskCup(true);
   $("take").querySelector("span").textContent = "Take a photo";
   note(NOTE);
 }
@@ -102,6 +133,7 @@ async function takePhoto() {
     live.srcObject = stream;
     live.classList.toggle("mirror", stream.getVideoTracks()[0].getSettings().facingMode !== "environment");
     live.hidden = false;
+    whiskCup(false);
     await live.play();
     $("take").querySelector("span").textContent = "Snap it!";
     note("Hold your cup inside the circle.");
@@ -135,6 +167,7 @@ async function usePhoto(file) {
   if (photoUrl) URL.revokeObjectURL(photoUrl);
   photoUrl = url;
   photoMood = readMood(img);
+  $("cup").classList.add("fresh"); // Only a new photo drops in and develops.
   go("cup");
 }
 
@@ -163,18 +196,17 @@ function drawCup() {
   $("cup-line-1").textContent = m.line1;
   $("cup-line-2").textContent = m.line2;
   $("cup-tip").innerHTML = m.tip;
+  $("cup-caption").textContent = m.caption;
   $("cup-photo").src = photoUrl;
 }
 
 /* ---------- Result ---------- */
 
-const spark = (shape, left, top, colour, scale) =>
-  `<svg class="spark" width="1" height="1" style="left:${left}px;top:${top}px" aria-hidden="true" fill="var(--${colour})" shape-rendering="crispEdges"><use href="#${shape}" transform="scale(${scale})"/></svg>`;
-
-function flowers(score) {
+// "row" keeps the flowers filling in order, one after another.
+function flowers(score, row) {
   return [1, 2, 3, 4, 5].map((n) => {
     const fill = score >= n ? "" : score >= n - 0.5 ? ' clip-path="url(#half)"' : null;
-    return `<svg class="floret" viewBox="0 0 24 24" aria-hidden="true"><use href="#flower" class="outline"/>${fill === null ? "" : `<g${fill}><use href="#flower" class="filled"/></g>`}</svg>`;
+    return `<svg class="floret" viewBox="0 0 24 24" aria-hidden="true"><use href="#flower" class="outline"/>${fill === null ? "" : `<g${fill}><use href="#flower" class="filled" style="--n:${row * 5 + n}"/></g>`}</svg>`;
   }).join("");
 }
 
@@ -182,29 +214,33 @@ function drawResult(id) {
   const tea = TEAS[id], tin = tea.tin;
   // Keeps names such as "Hoji No. 4" on one line. There is no drink line if Question 2 was skipped.
   const drinkLine = answers.drink ? DRINK_LINES[answers.drink].replace("[tea]", tea.name.replaceAll(" ", "\u00a0")) : "";
-  const ratings = Object.entries(tea.scores).map(([label, score]) =>
-    `<div class="rating"><span>${label}</span><div class="blossoms" role="img" aria-label="${score} out of 5">${flowers(score)}</div></div>`).join("");
-  $("result").className = "result " + id;
+  const ratings = Object.entries(tea.scores).map(([label, score], row) =>
+    `<div class="score"><span>${label}</span><div class="blossoms" role="img" aria-label="${score} out of 5">${flowers(score, row)}</div></div>`).join("");
+  $("result").className = "scene result " + id;
   $("result").innerHTML = `
-    <section class="product">
-      <h1 aria-label="Meet Your Una: ${tea.name}"><svg width="390" height="80" viewBox="0 0 390 80" fill="currentColor" aria-hidden="true"><defs><path id="arc-result" d="M20 65Q195 35 370 65"/></defs><text><textPath href="#arc-result" startOffset="50%" text-anchor="middle">Meet Your Una</textPath></text></svg></h1>
-      <div class="reveal"><div class="group">
-        <div class="shade"></div>
-        <svg class="tin" viewBox="${tin.viewBox}" role="img" aria-label="Una Matcha ${tea.name}, 30 grams">
+    <button class="sound" data-sound aria-label="Sound"><svg class="on" aria-hidden="true"><use href="#sound-on"/></svg><svg class="off" aria-hidden="true"><use href="#sound-off"/></svg></button>
+    <section class="details">
+      <h1 class="eyebrow" aria-label="Meet Your Una: ${tea.name}">Meet Your Una</h1>
+      <h2 class="title">${tea.name}</h2>
+      <p class="lead">${tea.text}</p>
+      ${drinkLine && `<p class="lead">${drinkLine}</p>`}
+      <div class="scores">${ratings}</div>
+      <div class="actions">
+        <a class="btn" href="${tea.link}" target="_blank" rel="noopener"><span>Take ${tea.name} home</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button class="btn line share-action"><svg aria-hidden="true"><use href="#upload"/></svg>Share my Una</button>
+      </div>
+      <a class="link again" href="#welcome">Try again</a>
+    </section>
+    <section class="art">
+      <div class="tin">
+        <svg viewBox="${tin.viewBox}" role="img" aria-label="Una Matcha ${tea.name}, 30 grams">
           <defs><clipPath id="pack"><path transform="${tin.move}" d="${tin.outline}"/></clipPath></defs>
           <image href="images/tin-${id}.webp" width="${tin.width}" height="${tin.height}" clip-path="url(#pack)"/>
         </svg>
-        <img src="images/mascot.webp" class="pearl pixel" alt="">
-      </div>${spark("shine", 42, 66, "oat", 1)}${spark("shine", 54, 47, "oat", 0.52)}${spark("heart", 312, 61, tea.heart, 1.1)}${spark("shine", 353, 143, "oat", 0.86)}${spark("heart", 37, 161, "berry", 0.78)}</div>
-      <h2>${tea.name}</h2>
-      <p><span>${tea.text}</span>${drinkLine && ` <span class="drink-line">${drinkLine}</span>`}</p>
-    </section>
-    <section class="data">
-      <div class="ratings">${ratings}</div>
-      <a class="pill" href="${tea.link}" target="_blank" rel="noopener">Take ${tea.name} home<svg width="22" height="22" aria-hidden="true"><use href="#arrow"/></svg></a>
-      <button class="pill share-action"><svg width="22" height="22" aria-hidden="true"><use href="#upload"/></svg>Share my Una</button>
-      <a class="again" href="#welcome">Try again</a>
+        <img src="images/mascot.webp" alt="">
+      </div>
     </section>`;
+  Sound.label();
   $("result").querySelector(".share-action").onclick = () => openShare(id);
   $("result").querySelector(".again").onclick = startOver;
 }
@@ -214,7 +250,7 @@ function startOver() {
   if (photoUrl) URL.revokeObjectURL(photoUrl);
   photoUrl = null;
   document.querySelectorAll(".option").forEach((o) => o.setAttribute("aria-pressed", "false"));
-  document.querySelectorAll(".question .pill").forEach((b) => { b.disabled = true; });
+  document.querySelectorAll(".question .btn").forEach((b) => { b.disabled = true; });
 }
 
 /* ---------- Share ---------- */
@@ -259,7 +295,7 @@ async function openShare(id) {
   const screen = location.hash;
   const [landscape, portrait] = await Promise.all([shareCard(id, "landscape"), shareCard(id, "portrait")]);
   if (location.hash !== screen || $("share").open) return;
-  const picked = wide.matches ? landscape : portrait;
+  const picked = wide.matches || sideways.matches ? landscape : portrait;
   $("share-wide").srcset = landscape;
   $("share-tall").src = portrait;
   $("share-tall").alt = `My Una is ${name}. What's yours?${shareLine && ` ${shareLine}`}`;
@@ -295,7 +331,7 @@ document.querySelectorAll(".option").forEach((option) => {
     const screen = option.closest("main");
     screen.querySelectorAll(".option").forEach((o) => o.setAttribute("aria-pressed", String(o === option)));
     answers[screen.id] = option.dataset.answer;
-    screen.querySelector(".pill").disabled = false;
+    screen.querySelector(".btn").disabled = false;
   };
 });
 $("take").onclick = takePhoto;
@@ -304,6 +340,15 @@ $("choose").onclick = () => $("photo-file").click();
   input.onchange = () => { usePhoto(input.files[0]); input.value = ""; };
 });
 
+// The pearl stops whisking while the tab is hidden.
+document.addEventListener("visibilitychange", () => document.documentElement.classList.toggle("away", document.hidden));
+
 addEventListener("hashchange", show);
 addEventListener("resize", fit);
+// Turning the phone swaps the share card, so the saved picture matches the one on screen.
+sideways.addEventListener("change", () => {
+  if (!$("share").open) return;
+  $("share").close();
+  openShare(location.hash.slice(8));
+});
 show();

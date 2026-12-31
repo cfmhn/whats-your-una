@@ -1,0 +1,67 @@
+/* A phone turned sideways. Loads only on wide, very short windows (see index.html).
+   Same arrangement as the computer layout, at phone sizes. */
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.details{align-self:center;padding:var(--space-1) var(--side)}
+.title.short{font-size:36px}
+.btn{width:min(100%,280px);min-height:52px}
+.btn.line{min-height:52px}
+.art{align-items:center;min-height:0;padding:var(--space-2) var(--side)}
+.art::before{inset:-2880px -2880px -2880px 0}
+
+/* Welcome: still one centred column. The title takes one line, so the pearl has room. */
+.welcome{padding:var(--space-2) var(--side) var(--space-1)}
+.stand{flex:0 1 200px}
+.welcome .title{font-size:64px;line-height:1}
+.welcome .title :is(small,.una){display:inline-block;font-size:inherit;line-height:inherit;letter-spacing:inherit}
+.welcome .lead{padding:var(--space-half) 0 var(--space-1);font-size:var(--text-s)}
+.welcome .btn{width:320px}
+.welcome .link{min-height:52px}
+
+/* Add photo, Your cup and Checking */
+.scene .lead{padding:var(--space-1) 0 var(--space-2);font-size:var(--text-s);line-height:1.4}
+.scene .btn+.btn{margin-top:var(--space-1)}
+.scene .note{padding-top:var(--space-1)}
+.photo .art{clip-path:inset(-2880px -2880px -2880px 0)} /* Keeps the pour off the words. overflow:hidden would cut the sky too. */
+.mug{width:min(100%,280px)}
+.checking .pearl{width:min(100% - 48px,304px)}
+.print{width:min(100% - 96px,232px)}
+.peek{height:28%;bottom:86.8%}
+.cup .details{translate:calc(var(--spare,0px)/-2)}
+.cup .print{translate:calc(var(--spare,0px)/2)}
+.loading{padding-top:var(--space-2)}
+
+/* Questions */
+.question{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:1fr auto auto 1fr}
+.question .head{grid-area:2/1;padding:0 var(--side)}
+.question .btn{grid-area:3/1;width:min(100% - var(--side)*2,280px);margin-top:var(--space-3);padding:0 var(--space-2)}
+.question .title{font-size:30px}
+.question .level{max-width:240px;margin:var(--space-1) auto var(--space-2)}
+.choices{grid-area:1/2/-1/2;min-height:0;align-content:center;padding:var(--space-2) var(--space-8);gap:var(--space-1)}
+.choices::before{inset:-2880px -2880px -2880px 0}
+.option .label{font-size:var(--text-s)}
+.flavors .choices{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,168px)}
+.flavors .option{padding:0}
+.flavors .tile{height:min(48%,80px)}
+.flavors .hint{min-height:2.5em}
+.flavors .tick{top:var(--space-half);right:var(--space-half)}
+.drinks .choices{grid-auto-rows:minmax(0,104px)}
+.drinks .option{gap:var(--space-1);padding:0 var(--space-5) 0 var(--space-1)}
+.drinks .tile{width:64px}
+
+/* Result */
+.result{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.result .title{font-size:44px;line-height:1.05}
+.result .lead{padding:0;line-height:1.35}
+.result .scores{grid-template-columns:1fr 1fr;column-gap:var(--space-2);margin:var(--space-half) 0 var(--space-1)}
+.result .score{height:24px;border:0;font-size:var(--text-xs)}
+.result .floret{width:14px;height:14px}
+.result .blossoms{gap:3px}
+.result .link{min-height:52px}
+.result .tin{width:min(72%,224px)}
+
+/* Share: the card beside its buttons */
+#share[open]{display:grid;grid-template-columns:auto auto;align-content:center;gap:0 var(--space-3)}
+#share picture{grid-row:1/3}
+#share picture img{max-width:calc(100vw - 328px);max-height:calc(100dvh - 32px)}
+#share .row{grid-auto-flow:row;align-self:end;padding:0}
+#share .link{align-self:start;margin:0}

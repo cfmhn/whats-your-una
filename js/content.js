@@ -22,10 +22,11 @@ const CHECKING_TIME = 2400;
 
 // What the Your Cup screen says. The app picks one from the photo's
 // brightness and how much green it has. It never judges the tea itself.
+// "caption" is the small line at the bottom of the Polaroid.
 const PHOTO_MESSAGES = {
-  green: { line1: "So green,",  line2: "so dreamy!",  tip: "sift your powder first<br>for a smoother cup." },
-  dark:  { line1: "Moody.",     line2: "We like it.", tip: "sift your powder first<br>for a smoother cup." },
-  other: { line1: "Ooh, a",     line2: "plot twist!", tip: "sift your powder first<br>for a smoother cup." },
+  green: { line1: "So green,",  line2: "so dreamy!",  caption: "matcha mood",     tip: "sift your powder first<br>for a smoother cup." },
+  dark:  { line1: "Moody.",     line2: "We like it.", caption: "after-hours sip", tip: "sift your powder first<br>for a smoother cup." },
+  other: { line1: "Ooh, a",     line2: "plot twist!", caption: "cup of the day",  tip: "sift your powder first<br>for a smoother cup." },
 };
 
 // The line under the tea's description, picked by the Question 2 answer.

@@ -1,174 +1,301 @@
-/* Shared look: colours, fonts and the phone layout.
-   Change a colour in :root and it updates everywhere. */
-@font-face{font-family:Fraunces;font-weight:100 900;font-display:swap;src:url('../fonts/fraunces-latin-full-normal.woff2') format('woff2')}
+/* Shared look: colours, type, spacing, buttons and movement.
+   Change a value in :root and it updates everywhere. */
 @font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url('../fonts/outfit-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url('../fonts/outfit-latin-500-normal.woff2') format('woff2')}
 @font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url('../fonts/outfit-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url('../fonts/fredoka-latin-variable.woff2') format('woff2')}
 :root{
-  --milk:#DDEBC4;--oat:#FFF9E8;--leaf:#24401F;--berry:#F9CFD8;--stripe:#5F7F3F;--matcha:#A9C65A;--bow:#F47F9A;--sky:#BBD4F2;--coral:#FF9A76}
+  --milk:#DDEBC4;--oat:#FFF9E8;--leaf:#24401F;--berry:#F9CFD8;--stripe:#5F7F3F;--matcha:#A9C65A;--bow:#F47F9A;--sky:#BBD4F2;--coral:#FF9A76;
+  /* Type: Fredoka for main titles only, Outfit for everything else */
+  --font-title:Fredoka,Outfit,sans-serif;--font-text:Outfit,sans-serif;
+  --text-xs:14px;--text-s:16px;--text-m:18px;--text-l:22px;
+  --title-xs:46px;--title-s:58px;--title-m:84px;--title-l:128px;--title-xl:168px;
+  /* Spacing: the number times 8 pixels */
+  --space-half:4px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:40px;--space-6:48px;--space-7:56px;--space-8:64px;--space-10:80px;
+  --side:var(--space-3); /* Side margins: the same on every screen */
+  /* Shape */
+  --radius-s:12px;--radius-m:24px;--radius-pill:999px;--tap:56px;
+  --line:color-mix(in srgb,currentColor 18%,transparent);
+  --shadow-soft:0 10px 24px #24401f24;--shadow-product:drop-shadow(0 14px 16px #24401f33);
+  /* Motion */
+  --ease:cubic-bezier(.22,.8,.3,1);--fast:.16s;--slow:.7s;
+  /* Interaction */
+  --hover:color-mix(in srgb,currentColor 9%,transparent);--press:scale(.98);--muted:#47653b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--milk);-webkit-text-size-adjust:100%;color:var(--leaf);font:400 19px/1.4 Outfit,sans-serif}
-main{width:390px;height:844px;position:relative;isolation:isolate;overflow:hidden;text-align:center;margin:0 auto}
+body{margin:0;background:var(--oat);-webkit-text-size-adjust:100%;color:var(--leaf);font:400 var(--text-m)/1.5 var(--font-text)}
 h1,h2,p{margin:0;font-weight:inherit}
-h1,h2{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:800;line-height:1}
-button{border:none;background:transparent;color:inherit;appearance:none;padding:0;font:600 23px/1 Outfit,sans-serif}
-img{display:block}
-svg{display:block;overflow:visible}
-.tile{display:block;flex:none;overflow:hidden;position:relative;aspect-ratio:1;isolation:isolate}
-.tile img{image-rendering:pixelated;width:300%;height:300%;position:absolute;left:calc(-100% * var(--x));top:calc(-100% * var(--y))}
-.pixel{image-rendering:pixelated}
-.gingham{background-color:#FCFCEE;background-image:linear-gradient(90deg,#abc66e74 0 50%,transparent 50%), linear-gradient(0deg,#a8c17125 0 50%,transparent 50%);background-size:16px 16px;background-position:-1px 0}
-.sheet{position:absolute;inset:20px 15px;border-radius:35px;box-shadow:0 2px 5px #44642a15;background:var(--oat);overflow:hidden}
-.hero{position:absolute;left:0;right:0;isolation:isolate;background:linear-gradient(180deg,#c2e0a2 0%,#ddebc4 54%,#f5f8ce 95%)}
-.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,243,.38) 50%,transparent 50%),linear-gradient(0deg,rgba(165,189,113,.09) 50%,transparent 50%);background-size:16px 16px;background-position:0 -9px;mask-image:linear-gradient(black 0%,rgba(0,0,0,.87) 47%,transparent 84%)}
-.hero:after{content:'';position:absolute;left:0;top:-1px;width:100%;height:13px;background:radial-gradient(ellipse 18.2px 12px at 50% 0,var(--oat) 96%,transparent 100%) 0 0/36px 13px repeat-x}
-.pill{position:absolute;width:308px;height:62px;background:var(--leaf);color:var(--oat);left:50%;transform:translateX(-50%);border-radius:36px;display:flex;align-items:center;justify-content:center;gap:14px}
-.pill svg{flex:none;margin-top:2px}
-.head{position:absolute;top:6px;width:352px;left:50%;transform:translateX(-50%);height:168px;font:800 46px/1 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 0;}
-.head svg:first-child{position:absolute;inset:0;fill:var(--leaf)}
-.line-one{letter-spacing:-.4px}
-.line-two{letter-spacing:-1.5px;filter:drop-shadow(1px 4px 0 var(--berry))}
-.spark{position:absolute;pointer-events:none}
-.back{position:absolute;left:29px;top:36px;width:48px;height:48px;display:grid;place-items:center}
-.back svg{transform:rotate(180deg)}
-/* Photo feedback */
-.photo .hero{top:172px;height:375px}
-.print{position:absolute;top:43px;left:40px;width:280px;height:289px;background:var(--oat);border:8px solid var(--oat);border-bottom-width:17px;border-radius:30px;box-shadow:0 6px 0 #51702c2b;transform:rotate(-4deg);overflow:hidden}
-.print img{width:100%;height:100%;object-fit:cover;border-radius:21px}
-.photo .ribbon{width:95px;position:absolute;right:20px;top:7px;transform:rotate(13deg);filter:drop-shadow(0 3px 0 #75542c25)}
-.tip{position:absolute;top:585px;left:15px;right:15px;letter-spacing:-.3px;font-size:19px;line-height:1.44}
-.tip strong{font-weight:600}
-.photo .pill{top:690px}
-/* Questions */
-.question{background:var(--milk)}
-.step{position:absolute;top:34px;left:50%;transform:translateX(-50%);font:500 17px/24px Outfit,sans-serif}
-.dashes{position:absolute;top:67px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
-.dashes i{display:block;width:41px;height:7px;border-radius:5px;background:var(--oat)}
-.dashes .done{background:var(--stripe)}
-.question h1{position:absolute;width:100%;left:0;top:107px;font-weight:800;letter-spacing:-1px;font-size:43px;line-height:1.04}
-.question h1 span{display:block;font-size:56px;line-height:1.02;letter-spacing:-1.8px;text-shadow:1px 3px 0 var(--oat)}
-.question .choices{position:absolute;inset:252px 26px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
-.option{border-radius:27px;background:var(--oat);box-shadow:0 4px 0 #607c3f32;display:flex;align-items:center;justify-content:center;gap:2px;flex-direction:column;height:194px;border:2px solid transparent;position:relative}
-.option .tile{width:113px}
-.option .label{display:grid;place-items:center;font:600 20px/1.04 Outfit,sans-serif;letter-spacing:-.31px;height:25px}
-.option .hint{font:400 14px/1.2 Outfit,sans-serif;letter-spacing:-.2px}
-.option .tick{position:absolute;top:11px;right:11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--leaf);color:var(--oat)}
-.option[aria-pressed=true]{background:var(--berry);border-color:var(--leaf);box-shadow:0 4px 0 var(--leaf)}
-.option[aria-pressed=false] .tick{display:none}
-.question .pill{width:338px;top:719px}
-.drinks .choices{grid-template-columns:1fr;gap:17px}
-.drinks .option{height:125px;display:grid;grid-template-columns:103px 1fr 27px;text-align:left;padding:0 20px 0 13px;gap:11px}
-.drinks .option .tile{width:103px}
-.drinks .option .label{display:flex;align-items:center;justify-content:flex-start;font-size:23px}
-.drinks .option .tick{display:grid;position:static;justify-self:center;width:26px;height:26px}
-.drinks .option[aria-pressed=false] .tick{border:2px solid #738956;background:transparent}
-.drinks .option[aria-pressed=false] .tick svg{display:none}
-/* Checking */
-.checking .sheet{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.checking .hero{top:172px;height:417px}
-.checking .head{top:9px}
-.checking .bowl{position:absolute;top:74px;left:13px;width:347px;filter:drop-shadow(0 5px 0 #60482528)}
-.checking .table::after{content:"";position:absolute;border-radius:50%;width:177px;height:22px;left:94px;top:17px;background:#b2824378}
-.checking .table{height:73px;position:absolute;inset:auto 0 0;background-color:#fed8a0;border-top:2px solid #efb864;box-shadow:inset 0 3px #ffe6b4,inset 0 -3px #f4c48b}
-.checking .table svg{width:100%;height:100%}
-.checking .loading{position:absolute;top:677px;display:flex;gap:17px;align-items:center;justify-content:center;width:100%}
-.loading svg{width:28px;height:28px}
-/* Results */
-.result{background:var(--coral)}
-.result h1{position:absolute;top:14px;left:0;font-size:40px;width:100%;letter-spacing:-.9px}
-.result .reveal{position:absolute;top:89px;left:0;width:100%;height:209px;isolation:isolate}
-.result h2{position:absolute;top:309px;left:0;right:0;font-size:66px;font-weight:800;letter-spacing:-1.5px;text-shadow:1px 4px var(--oat)}
-.result p{position:absolute;top:384px;font-size:18px;line-height:1.35;left:15px;right:15px;letter-spacing:-.26px;}
-.result .data{position:absolute;left:20px;right:20px;top:437px;bottom:19px;background:var(--oat);border-radius:33px;box-shadow:0 4px 0 #ad603e40}
-.ratings{margin:21px 28px 0;display:flex;flex-direction:column;gap:4px}
-.rating{display:flex;align-items:center;justify-content:space-between;height:31px;font:500 18.5px/1 Outfit,sans-serif;letter-spacing:-.25px}
-.blossoms{display:flex;align-items:center;gap:6px}
-.blossoms svg{width:23px;height:23px}
-.result .pill{width:302px;top:174px;height:55px;font-size:22px}
-.result .share-action{top:241px;border:2px solid var(--leaf);background:transparent;color:var(--leaf)}
-.result .again{position:absolute;top:303px;left:75px;right:75px;font:600 17px/48px Outfit,sans-serif;display:block;text-decoration:underline;text-underline-offset:4px;color:var(--leaf)}
-/* The four product labels. Product photos stay intact inside SVG viewports. */
-.dainichi{--theme:#BBD4F2;--accent:#BBD4F2;--ink:#24401F;--base:#314e30}
-.shinju{--theme:var(--coral);--accent:var(--coral);--ink:#24401f;--base:#314e30}
-.kaede{--theme:#E5D3F3;--accent:#E5C3F2;--ink:#24401f;--base:#314e30}
-.hoji{--theme:#F1CEAB;--accent:#BBD4F2;--ink:#53372C;--base:#634032}
-.result{background:var(--theme);color:var(--ink)}
-.result h1{top:15px}
-.result .reveal{top:89px;height:216px}
-.group{position:relative;isolation:isolate;margin:auto}
-.result .group{width:294px;height:216px}
-.group .shade{position:absolute;left:3%;right:3%;bottom:0;height:11.5%;border-radius:100%;background:var(--ink);opacity:.16}
-.group .tin{display:block;position:absolute;height:95%;width:auto;left:5%;top:0;filter:drop-shadow(0 5px 0 #442a161a)}
-.group .pearl{height:77%;position:absolute;right:-.8%;bottom:0;filter:drop-shadow(0 4px 0 #442a161c)}
-.result h2{top:313px;font-size:63px;letter-spacing:-1.3px}
-.result p{top:384px;font-size:17px;line-height:1.3;letter-spacing:-.3px}
-.result p span{display:block;text-wrap:balance}
-.result .drink-line{margin-top:4px}
-.result .data{top:486px;box-shadow:0 4px #3e332722}
-.result .pill{background:var(--ink);top:160px}
-.result .share-action{top:225px;color:var(--ink);background:var(--oat);border-color:var(--ink)}
-.result .again{top:283px;color:var(--ink)}
-.flora{position:absolute}
-.ratings{margin:19px 28px 0;height:137px;justify-content:space-between;gap:0}
-.rating{color:var(--ink);height:32px}
-.blossoms{gap:6px}
-.blossoms .floret{width:24px;height:24px}
-.floret .outline{fill:none;stroke:currentColor;color:var(--base);opacity:.6}
-.floret .filled{color:var(--base);fill:currentColor;stroke:currentColor}
-.hoji.result .data{top:510px}
-.hoji.result .ratings{height:106px}
-.hoji.result .pill{top:136px}
-.hoji.result .share-action{top:201px}
-.hoji.result .again{top:259px}
-/* Printed flower scale, with the same color pair as its tin. */
-.ratings{border-radius:32px 32px 0 0;padding:13px 27px 12px;margin:0;height:148px;background:var(--base)}
-.hoji.result .ratings{height:124px}
-.rating{color:var(--oat)}
-.floret .outline{color:var(--accent);opacity:.75}
-.floret .filled{color:var(--accent)}
-
-/* App additions */
-[hidden]{display:none!important}
-main{background:none}
-button,a.pill{cursor:pointer;-webkit-tap-highlight-color:transparent}
-:where(a.pill){font:600 23px/1 Outfit,sans-serif;text-decoration:none}
+button{border:none;background:transparent;color:inherit;appearance:none;padding:0;font:inherit}
+button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.42;cursor:not-allowed}
-:focus-visible{outline:3px solid #F47F9A;outline-offset:3px}
+img,svg{display:block}
+svg{overflow:visible}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink,var(--leaf));outline-offset:3px}
 h1:focus{outline:none}
-#app{position:relative;overflow:hidden;min-height:100vh;min-height:100dvh}
+
+/* Stays invisible. Its padding is the size of any notch, rounded corner or home bar. */
+#safe{position:fixed;inset:0 0 auto;height:100vh;height:100dvh;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* The screens keep their design size and are scaled as one piece (js/app.js) */
+#app{position:relative;overflow:hidden;overflow:clip;min-height:100vh;min-height:100dvh}
 #stage{position:absolute;top:0;left:0;transform-origin:0 0;isolation:isolate}
-#backdrop{position:absolute;inset:-2880px;z-index:-1}
-.concept{position:absolute;left:0;right:0;font:500 12.5px/18px Outfit,sans-serif;color:#47653b}
+#backdrop{position:absolute;inset:-2880px;z-index:-1;background:var(--oat)}
+main{position:relative;isolation:isolate;height:100%;color:var(--ink,var(--leaf));text-align:center}
+
+/* ---------- Parts every screen shares ----------
+   Sky holds the picture, cream holds the words. */
+.hoji{--ink:#53372C}
+.title{font:600 var(--title-l)/.9 var(--font-title);letter-spacing:-.03em}
+.title span{display:block}
+.title small{display:block;font-size:var(--title-s);line-height:1;letter-spacing:-.02em}
+/* "translate" nudges a shape to where the eye sees its middle. Movement uses "transform", so the two never clash. */
+.title .una{position:relative;display:inline-block;translate:-.025em}
+.title.short{font-size:var(--title-xs);line-height:1.02;letter-spacing:-.02em}
+.title svg{position:absolute;left:100%;top:.12em;width:.18em;height:.17em;margin-left:.06em;fill:var(--bow)}
+.lead{font-size:var(--text-m);line-height:1.5;text-wrap:balance}
+/* Each name starts and ends with different letter shapes, so each gets its own nudge */
+.result .title{translate:-.029em;margin-bottom:var(--space-half)}
+.dainichi .title{translate:-.015em}
+.shinju .title{translate:-.007em}
+.hoji .title{translate:-.02em}
+.eyebrow{font:600 var(--text-m)/1.2 var(--font-text)}
+.note{display:block;font-size:var(--text-xs);line-height:1.4;color:var(--muted)}
+.btn{color:inherit;display:flex;align-items:center;justify-content:center;gap:var(--space-2);width:100%;min-height:60px;margin-inline:auto;padding:0 var(--space-3);border:2px solid var(--ink,var(--leaf));border-radius:var(--radius-pill);background:var(--ink,var(--leaf));font:600 var(--text-m)/1 var(--font-text);text-decoration:none;white-space:nowrap}
+.btn span{color:var(--oat)}
+.btn svg{flex:none;width:20px;height:20px;color:var(--oat)}
+.btn.line,.btn.line svg{background:transparent;color:inherit}
+.btn.line{gap:var(--space-1);min-height:var(--tap);padding:0 var(--space-2);font-size:var(--text-s)}
+.link{display:flex;align-items:center;justify-content:center;min-height:var(--tap);font:500 var(--text-s)/1.3 var(--font-text);color:inherit;text-decoration:none}
+.link span{margin-left:.3em}
+.link span,.link.again,.link.change{text-decoration:underline;text-underline-offset:4px}
+.sound,.back{position:absolute;z-index:2;top:var(--space-1);width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;color:var(--leaf)}
+.sound{right:var(--space-1)}
+.back{left:var(--space-1)}
+.back svg{transform:rotate(180deg)}
+.sound svg,.back svg{width:24px;height:24px}
+.sound[aria-pressed=true] .off,.sound[aria-pressed=false] .on{display:none}
+.art{position:relative;display:flex;justify-content:center}
+.art::before{content:"";position:absolute;z-index:-1;background:var(--sky)}
+.pearl{position:relative;flex:none;aspect-ratio:1345/1169;translate:.3%}
+.pearl img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.pearl{--art-x:.8922%;--art-y:1.0265%} /* one art pixel: 12 of the picture's 1345 x 1169 */
+.pearl :is(.ripple-1,.ripple-2,.foam){opacity:0}
+.tin{position:relative;flex:none;aspect-ratio:3/4}
+.tin svg{width:100%;height:100%;filter:var(--shadow-product)}
+.tin img{position:absolute;left:92%;bottom:-2%;height:30%;width:auto;image-rendering:pixelated}
+.scores{display:grid}
+.score{display:flex;gap:var(--space-1);align-items:center;justify-content:space-between;font:500 var(--text-s)/1 var(--font-text)}
+.score+.score{border-top:1px solid var(--line)}
+.blossoms{display:flex;gap:var(--space-half)}
+.floret{width:20px;height:20px}
+.floret .outline{fill:none;stroke:currentColor;opacity:.45}
+.floret .filled{fill:currentColor;stroke:currentColor}
+
+/* Welcome: one centred column on sky. The pearl gives up its height first. */
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--space-4) var(--space-3) var(--space-3);text-align:center}
+.welcome::before{content:"";position:absolute;inset:-2880px;z-index:-1;background:var(--sky)}
+.stand{min-height:0}
+.stand .pearl{height:100%}
+
+/* Picture tiles: one image holds nine icons. --x and --y pick one,
+   --dx and --dy move it to the middle of its tile. */
+.tile{display:block;flex:none;overflow:hidden;position:relative;aspect-ratio:1}
+.tile img{image-rendering:pixelated;width:300%;height:300%;position:absolute;left:calc(-100% * var(--x) + var(--dx,0%));top:calc(-100% * var(--y) + var(--dy,0%))}
+
+/* Add photo */
+.mug{position:relative;flex:none;aspect-ratio:1;translate:7.95%} /* The round face is centred, not the handle */
+.mug>img{width:100%;height:100%;image-rendering:pixelated}
+.frame{position:absolute;left:12.25%;top:28.64%;width:59.6%;height:59.6%;display:grid;place-items:center}
+.target{position:absolute;z-index:1;inset:0;width:100%;height:100%} /* Above the live camera */
+.whisking :is(.target,.pixel-camera){display:none} /* js/cup-whisk.js draws its own */
+.pixel-camera{width:36%;height:auto}
 .live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .live.mirror{transform:scaleX(-1)}
 
-/* Motion */
+/* Your cup */
+.print{position:relative;flex:none;aspect-ratio:7/8;margin:0;rotate:-2deg;container-type:size}
+.print::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--oat);border-radius:var(--radius-s);box-shadow:var(--shadow-soft)}
+.peek{position:absolute;z-index:-2;left:9%;bottom:84%;height:34%;width:auto;image-rendering:pixelated} /* Behind the paper, so it never covers the drink */
+.window{position:absolute;top:3.5%;left:4%;width:92%;aspect-ratio:1;overflow:hidden;border-radius:6px;background:color-mix(in srgb,var(--oat) 90%,var(--stripe))}
+.window img{width:100%;height:100%;object-fit:cover}
+.print figcaption{position:absolute;inset:84% 4% 0;display:grid;place-items:center;font:500 max(var(--text-xs),7.5cqw)/1 var(--font-title)}
+.link.change{margin-inline:auto;padding:0 var(--space-2)}
+.tip strong{font-weight:600}
+
+/* Questions */
+.step{font:500 var(--text-s)/1 var(--font-text)}
+.level{display:flex;gap:var(--space-1)}
+.level i{flex:1;height:10px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--leaf) 16%,transparent);overflow:hidden}
+.level .done::after{content:"";display:block;height:100%;border-radius:inherit;background:var(--leaf);transform-origin:0 50%}
+.choices{position:relative;display:grid;gap:var(--space-2)}
+.choices::before{content:"";position:absolute;z-index:-1;background:var(--sky)}
+.option{position:relative;display:flex;align-items:center;min-height:var(--tap);background:var(--oat);border:3px solid transparent;border-radius:var(--radius-m)}
+.option .label{display:block;font:600 var(--text-m)/1.15 var(--font-text)}
+.option .hint{display:block;margin-top:var(--space-half);font:400 var(--text-xs)/1.25 var(--font-text);text-wrap:balance}
+.flavors .option{flex-direction:column;justify-content:center;text-align:center}
+.drinks .option{gap:var(--space-2);text-align:left}
+.option .tick{position:absolute;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--leaf);color:var(--oat)}
+.flavors .tick{top:var(--space-1);right:var(--space-1)}
+.drinks .tick{top:calc(50% - 13px);right:var(--space-2)}
+.option[aria-pressed=true]{background:var(--milk);border-color:var(--leaf)}
+.option[aria-pressed=false] .tick{visibility:hidden}
+
+/* Checking */
+.loading{display:flex;justify-content:center;gap:var(--space-2)}
+.loading svg{width:28px;height:28px;fill:currentColor;stroke:currentColor}
+
+@media (hover:hover){
+  .option[aria-pressed=false]:hover{border-color:color-mix(in srgb,var(--leaf) 35%,transparent)}
+  .btn:not(.line,:disabled):hover{background:color-mix(in srgb,var(--ink,var(--leaf)) 86%,var(--oat))}
+  .btn.line:hover,.sound:hover,.back:hover{background:var(--hover)}
+}
 @media (prefers-reduced-motion:no-preference){
   main{animation:arrive .28s ease-out}
-  .option,.pill{transition:background-color .15s,box-shadow .15s,opacity .15s}
-  .checking .loading svg{animation:hop .9s ease-in-out infinite}
-  .checking .loading svg:nth-child(2){animation-delay:.15s}
-  .checking .loading svg:nth-child(3){animation-delay:.3s}
-  .checking .bowl{animation:whisk .5s steps(2) infinite alternate}
   @keyframes arrive{from{opacity:0}}
-  @keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-9px)}}
-  @keyframes whisk{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
-  /* Welcome: the whisk swings about the pearl's grip, in four pixel-style frames */
-  .welcome .whisk{transform-origin:52.4% 46.2%;animation:stir .6s infinite}
-  @keyframes stir{
-    0%{transform:translateX(-50%) rotate(-4deg);animation-timing-function:steps(1,end)}
-    25%{transform:translateX(-50%);animation-timing-function:steps(1,end)}
-    50%{transform:translateX(-50%) rotate(4deg);animation-timing-function:steps(1,end)}
-    75%{transform:translateX(-50%);animation-timing-function:steps(1,end)}
-    100%{transform:translateX(-50%) rotate(-4deg)}
+  .btn,.sound,.back{transition:background-color var(--fast),transform var(--fast) var(--ease)}
+  .btn svg{transition:transform var(--fast) var(--ease)}
+  .btn:active,.sound:active,.back:active{transform:var(--press)}
+  .btn[data-go]:not(:disabled):hover svg,.result .btn:not(.line):hover svg{transform:translateX(3px)}
+  .welcome{animation:none}
+  /* The pearl whisks: ten steps a second, always in whole art pixels.
+     Welcome whisks for two seconds, then rests for one. It waits until the opening has finished. */
+  .pearl .whisk{animation:whisk 3s .5s step-end infinite}
+  .pearl .head{animation:bob 3s .5s step-end infinite}
+  .pearl .ripple-1{animation:ripple-a 3s .5s step-end infinite}
+  .pearl .ripple-2{animation:ripple-b 3s .5s step-end infinite}
+  .pearl .foam{animation:foam 3s .5s step-end infinite}
+  .opening .welcome .pearl img{animation:none}
+  /* Checking: a little faster and without the rest. Each dip lands on a stroke of the whisk sound,
+     which has 6.5 strokes a second (js/sound.js). */
+  .checking .pearl img{animation-duration:.4615s;animation-delay:.038s}
+  .checking .whisk{animation-name:whisk-on}
+  .checking .head{animation-name:bob-on}
+  .checking .ripple-1{animation-name:ripple-a-on}
+  .checking .ripple-2{animation-name:ripple-b-on}
+  .checking .foam{animation:none;opacity:1}
+  .away .pearl img{animation-play-state:paused}
+  @keyframes whisk{0%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}3.33%{transform:translate(calc(var(--art-x)*1),calc(var(--art-y)*0))}6.67%{transform:translate(calc(var(--art-x)*2),calc(var(--art-y)*1))}10%{transform:translate(calc(var(--art-x)*1),calc(var(--art-y)*0))}13.33%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}16.67%{transform:translate(calc(var(--art-x)*-1),calc(var(--art-y)*0))}20%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}23.33%{transform:translate(calc(var(--art-x)*1),calc(var(--art-y)*0))}26.67%{transform:translate(calc(var(--art-x)*2),calc(var(--art-y)*1))}30%{transform:translate(calc(var(--art-x)*1),calc(var(--art-y)*0))}33.33%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}36.67%{transform:translate(calc(var(--art-x)*-1),calc(var(--art-y)*0))}40%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}43.33%{transform:translate(calc(var(--art-x)*1),calc(var(--art-y)*0))}46.67%{transform:translate(calc(var(--art-x)*2),calc(var(--art-y)*1))}50%{transform:translate(calc(var(--art-x)*1),calc(var(--art-y)*0))}53.33%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}56.67%{transform:translate(calc(var(--art-x)*-1),calc(var(--art-y)*0))}60%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}63.33%{transform:translate(calc(var(--art-x)*1),calc(var(--art-y)*0))}66.67%{transform:none}100%{transform:none}}
+  @keyframes bob{0%{transform:none}10%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}20%{transform:none}30%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}40%{transform:none}50%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}60%{transform:none}100%{transform:none}}
+  @keyframes ripple-a{0%{opacity:1}10%{opacity:0}20%{opacity:1}30%{opacity:0}40%{opacity:1}50%{opacity:0}60%{opacity:1}66.67%{opacity:0}100%{opacity:0}}
+  @keyframes ripple-b{0%{opacity:0}10%{opacity:1}20%{opacity:0}30%{opacity:1}40%{opacity:0}50%{opacity:1}60%{opacity:0}100%{opacity:0}}
+  @keyframes foam{0%{opacity:0}10%{opacity:1}73.33%{opacity:0}100%{opacity:0}}
+  @keyframes whisk-on{0%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}16.67%{transform:translate(calc(var(--art-x)*1),calc(var(--art-y)*0))}33.33%{transform:translate(calc(var(--art-x)*2),calc(var(--art-y)*1))}50%{transform:translate(calc(var(--art-x)*1),calc(var(--art-y)*0))}66.67%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}83.33%{transform:translate(calc(var(--art-x)*-1),calc(var(--art-y)*0))}100%{transform:translate(calc(var(--art-x)*-1),calc(var(--art-y)*0))}}
+  @keyframes bob-on{0%{transform:none}50%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}100%{transform:translate(calc(var(--art-x)*0),calc(var(--art-y)*1))}}
+  @keyframes ripple-a-on{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
+  @keyframes ripple-b-on{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+  /* Result: the tin settles, then the flowers fill one by one, once */
+  .result .tin{animation:settle var(--slow) var(--ease) backwards}
+  .floret .filled{transform-origin:12px 12px;animation:bloom .3s var(--ease) calc(.5s + var(--n)*45ms) backwards}
+  /* Add photo: the cup settles */
+  .mug{animation:settle var(--slow) var(--ease) backwards}
+  /* Your cup: a new print drops in like the opening, then the photo develops, ten steps a second */
+  .fresh .print{--drop:110vh;animation:drop .8s .3s step-end backwards}
+  .fresh .window img{animation:develop 1.5s 1.1s steps(5) backwards}
+  @keyframes develop{
+    0%{opacity:0;filter:brightness(1.5) saturate(0) sepia(.6)}
+    33.33%{opacity:.4;filter:brightness(1.4) saturate(.2) sepia(.5)}
+    66.67%{opacity:.8;filter:brightness(1.2) saturate(.6) sepia(.25)}
+    100%{opacity:1;filter:brightness(1) saturate(1) sepia(0)}
   }
+  /* Questions: cards lift, press down, and give one small bounce when picked */
+  .option{transition:transform var(--fast) var(--ease),background-color var(--fast),border-color var(--fast)}
+  .option:active{transform:scale(.97)}
+  .option[aria-pressed=true] .tile{animation:pick .4s var(--ease)}
+  .option[aria-pressed=true] .tick{animation:bloom .25s var(--ease)}
+  .level .done:not(:has(+.done))::after{animation:fill .7s .2s var(--ease) backwards}
+  @keyframes pick{35%{transform:translateY(-7px) scale(1.05)}70%{transform:translateY(1px)}}
+  @keyframes fill{from{transform:scaleX(0)}}
+  /* Checking: this screen lasts about two seconds */
+  .loading svg:nth-child(2){animation-delay:.25s}
+  .loading svg:nth-child(3){animation-delay:.5s}
+  .loading svg{animation:hop 1.2s ease-in-out infinite}
+  @keyframes hop{0%,50%,100%{transform:none}25%{transform:translateY(-6px)}}
+  @keyframes settle{from{opacity:0;transform:translateY(14px)}}
+  @keyframes bloom{from{opacity:0;transform:scale(.5)}}
 }
 
-/* Share window */
-#share{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--oat);color:var(--leaf)}
-#share[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-#share img{max-width:min(92vw,1100px);max-height:calc(100dvh - 190px);width:auto;height:auto;min-height:0;border-radius:18px;box-shadow:0 6px 0 #24401f28}
-#share .row{display:flex;gap:12px;padding:0 16px}
-#share .pill{position:static;transform:none;width:auto;min-width:152px;height:56px;padding:0 24px;font-size:20px;gap:10px;white-space:nowrap}
-#share .outline{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
-#share .close{font:600 17px/44px Outfit,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:0 20px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .option:not(:active):hover{transform:translateY(-3px)}
+}
+
+/* ---------- Magic ---------- */
+/* The cream paper that slides away between screens (js/opening.js) */
+#paper{position:fixed;inset:-8% -5%;transform:translateY(-106%);z-index:9;background:var(--oat);box-shadow:var(--shadow-soft);pointer-events:none}
+#magic{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  /* The stop-motion opening: ten steps a second, building the Welcome screen in place.
+     js/opening.js measures --rise and --drop, so each piece starts just off the screen.
+     Hidden buttons can't be pressed, and work as soon as they appear. */
+  .opening body{background:var(--sky)}
+  .opening .welcome .title small{animation:rise-top 1.1s step-end backwards}
+  .opening .welcome .una{animation:rise-main 1.1s step-end backwards}
+  .opening .welcome .pearl{transform-origin:50% 50%;animation:drop .8s 1.1s step-end backwards}
+  .opening .welcome .una svg{animation:pop .4s 1.8s step-end backwards}
+  .opening .welcome :is(.lead,.btn,.link,.sound){animation:join .5s 2s step-end backwards}
+  .opening .welcome .sound{animation-name:appear}
+  @keyframes rise-top{
+    0%{transform:translateY(calc(var(--rise,100vh)*1)) rotate(0deg)}
+    9.09%{transform:translateY(calc(var(--rise,100vh)*0.84)) rotate(3deg)}
+    18.18%{transform:translateY(calc(var(--rise,100vh)*0.67)) rotate(4deg)}
+    27.27%{transform:translateY(calc(var(--rise,100vh)*0.51)) rotate(2deg)}
+    36.36%{transform:translateY(calc(var(--rise,100vh)*0.37)) rotate(-1deg)}
+    45.45%{transform:translateY(calc(var(--rise,100vh)*0.25)) rotate(-3deg)}
+    54.55%{transform:translateY(calc(var(--rise,100vh)*0.15)) rotate(-4deg)}
+    63.64%{transform:translateY(calc(var(--rise,100vh)*0.07)) rotate(-2deg)}
+    72.73%{transform:translateY(calc(var(--rise,100vh)*0.02)) rotate(1deg)}
+    81.82%{transform:translateY(calc(var(--rise,100vh)*0)) rotate(3deg)}
+    90.91%{transform:rotate(-.4deg)}
+    100%{transform:none}
+  }
+  @keyframes rise-main{
+    0%{transform:translateY(calc(var(--rise,100vh)*1)) rotate(0deg)}
+    9.09%{transform:translateY(calc(var(--rise,100vh)*0.84)) rotate(-4deg)}
+    18.18%{transform:translateY(calc(var(--rise,100vh)*0.67)) rotate(-2deg)}
+    27.27%{transform:translateY(calc(var(--rise,100vh)*0.51)) rotate(1deg)}
+    36.36%{transform:translateY(calc(var(--rise,100vh)*0.37)) rotate(3deg)}
+    45.45%{transform:translateY(calc(var(--rise,100vh)*0.25)) rotate(4deg)}
+    54.55%{transform:translateY(calc(var(--rise,100vh)*0.15)) rotate(1deg)}
+    63.64%{transform:translateY(calc(var(--rise,100vh)*0.07)) rotate(-2deg)}
+    72.73%{transform:translateY(calc(var(--rise,100vh)*0.02)) rotate(-4deg)}
+    81.82%{transform:translateY(calc(var(--rise,100vh)*0)) rotate(-2deg)}
+    90.91%{transform:rotate(.4deg)}
+    100%{transform:none}
+  }
+  @keyframes drop{
+    0%{transform:translateY(calc(var(--drop,100vh)*-1)) rotate(-4deg)}
+    12.5%{transform:translateY(calc(var(--drop,100vh)*-0.8)) rotate(-4deg)}
+    25%{transform:translateY(calc(var(--drop,100vh)*-0.58)) rotate(2deg)}
+    37.5%{transform:translateY(calc(var(--drop,100vh)*-0.36)) rotate(4deg)}
+    50%{transform:translateY(calc(var(--drop,100vh)*-0.17)) rotate(1deg)}
+    62.5%{transform:translateY(calc(var(--drop,100vh)*-0.04)) rotate(-3deg)}
+    75%{transform:translateY(calc(var(--drop,100vh)*-0)) rotate(0deg)}
+    87.5%{transform:rotate(.7deg)}
+    100%{transform:none}
+  }
+  @keyframes pop{
+    0%{transform:scale(0)}
+    25%{transform:scale(1.35)}
+    50%{transform:scale(.85)}
+    75%{transform:scale(1.1)}
+    100%{transform:none}
+  }
+  @keyframes join{
+    0%{visibility:hidden;transform:translateY(56px)}
+    20%{visibility:visible;transform:translateY(40px) rotate(1deg)}
+    40%{visibility:visible;transform:translateY(18px) rotate(-1deg)}
+    60%{visibility:visible;transform:translateY(5px) rotate(.5deg)}
+    80%{visibility:visible;transform:translateY(-2px)}
+    100%{visibility:visible;transform:none}
+  }
+  @keyframes appear{0%{visibility:hidden}20%,100%{visibility:visible}}
+}
+
+/* ---------- Share window ---------- */
+#share{border:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--sky);color:var(--leaf)}
+#share[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2)}
+#share picture img{max-width:min(80vw,1040px);max-height:calc(100dvh - 210px);width:auto;height:auto;border-radius:var(--radius-m);box-shadow:var(--shadow-soft)}
+#share .row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--space-1)}
+#share .btn{width:auto;min-width:144px;margin:0;min-height:var(--tap);font-size:var(--text-m);padding:0 var(--space-3)}
+#share .link{min-height:48px;margin-bottom:calc(var(--space-half)*-3);padding:0 var(--space-2);text-decoration:underline;text-underline-offset:4px}
+/* fit() in js/app.js keeps it exactly where it is on the other screens */
+#share .sound{top:0;left:0;right:auto;transform-origin:0 0;transform:var(--sound-place)}
