@@ -5,6 +5,8 @@ const screens = [...document.querySelectorAll("main")];
 const answers = { craving: null, drink: null };
 let photoUrl = null;
 let photoMood = "other";
+let notMatcha = null; // The message for a photo that isn't a matcha, or null.
+let photoTurn = 0;    // Goes up when the visitor picks another photo or leaves, so an old check is ignored.
 let checkingTimer;
 
 /* ---------- Moving between screens ----------
@@ -25,12 +27,16 @@ function show() {
   const screen = tea ? $("result") : screens.find((s) => s.id === name);
   if (!screen || name === "result") return swap("welcome");
 
+  photoTurn++;
   clearTimeout(checkingTimer);
   Sound.hush();
   stopCamera();
   if ($("share").open) $("share").close();
   if (tea) drawResult(tea);
-  if (name === "photo") cupWhisk.replay();
+  if (name === "photo") {
+    cupWhisk.replay();
+    PhotoCheck.load(); // Starts the download now, so it's ready when a photo is picked.
+  }
   if (name === "cup") drawCup();
   if (name === "checking") {
     Sound.play("whisk");
@@ -164,9 +170,15 @@ async function usePhoto(file) {
     URL.revokeObjectURL(url);
     return note("That photo won't open. Try a JPG or PNG.");
   }
+  const turn = ++photoTurn;
+  const waiting = setTimeout(() => { if (turn === photoTurn) note("Checking your cup..."); }, 300);
+  const isMatcha = await PhotoCheck.isMatcha(img);
+  clearTimeout(waiting);
+  if (turn !== photoTurn) return URL.revokeObjectURL(url);
   if (photoUrl) URL.revokeObjectURL(photoUrl);
   photoUrl = url;
   photoMood = readMood(img);
+  notMatcha = isMatcha ? null : pickNotMatcha();
   $("cup").classList.add("fresh"); // Only a new photo drops in and develops.
   go("cup");
 }
@@ -190,8 +202,18 @@ function readMood(img) {
   return green / count > 0.22 ? "green" : "other";
 }
 
+let lastNotMatcha;
+function pickNotMatcha() {
+  const others = NOT_MATCHA_MESSAGES.filter((m) => m !== lastNotMatcha);
+  return lastNotMatcha = others[Math.floor(Math.random() * others.length)];
+}
+
 function drawCup() {
-  const m = PHOTO_MESSAGES[photoMood];
+  const m = notMatcha ?? PHOTO_MESSAGES[photoMood];
+  // A photo that isn't a matcha gets three choices instead of the usual two.
+  const extra = ["cup-retry", "cup-promise", "cup-skip"];
+  $("cup").querySelectorAll(".details > button").forEach((b) => { b.hidden = extra.includes(b.id) !== Boolean(notMatcha); });
+  $("cup").dataset.short = notMatcha ? 330 : 300; // One more button needs a little more height on a sideways phone.
   $("cup-title").setAttribute("aria-label", `${m.line1} ${m.line2}`);
   $("cup-line-1").textContent = m.line1;
   $("cup-line-2").textContent = m.line2;
@@ -245,10 +267,15 @@ function drawResult(id) {
   $("result").querySelector(".again").onclick = startOver;
 }
 
-function startOver() {
-  answers.craving = answers.drink = null;
+function forgetPhoto() {
   if (photoUrl) URL.revokeObjectURL(photoUrl);
   photoUrl = null;
+  notMatcha = null;
+}
+
+function startOver() {
+  answers.craving = answers.drink = null;
+  forgetPhoto();
   document.querySelectorAll(".option").forEach((o) => o.setAttribute("aria-pressed", "false"));
   document.querySelectorAll(".question .btn").forEach((b) => { b.disabled = true; });
 }
@@ -334,6 +361,8 @@ document.querySelectorAll(".option").forEach((option) => {
     screen.querySelector(".btn").disabled = false;
   };
 });
+$("cup-promise").onclick = () => { notMatcha = null; show(); };
+$("cup-skip").onclick = () => { forgetPhoto(); go("craving"); };
 $("take").onclick = takePhoto;
 $("choose").onclick = () => $("photo-file").click();
 [$("camera-file"), $("photo-file")].forEach((input) => {

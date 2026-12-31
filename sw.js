@@ -12,7 +12,7 @@ const QUIZ = [
   "./",
   "manifest.webmanifest",
   "css/una.css", "css/mobile.css", "css/desktop.css", "css/landscape.css",
-  "js/content.js", "js/sound.js", "js/cup-whisk.js", "js/app.js", "js/magic.js", "js/opening.js",
+  "js/content.js", "js/sound.js", "js/cup-whisk.js", "js/photo-check.js", "js/app.js", "js/magic.js", "js/opening.js",
   "fonts/fredoka-latin-variable.woff2",
   "fonts/outfit-latin-400-normal.woff2", "fonts/outfit-latin-500-normal.woff2", "fonts/outfit-latin-600-normal.woff2",
   "images/favicon.png", "images/icons/icon-192.png",
@@ -24,9 +24,14 @@ const QUIZ = [
 const CARDS = ["dainichi", "shinju", "kaede", "hoji"]
   .flatMap((tea) => [`images/share/${tea}-portrait.png`, `images/share/${tea}-landscape.png`]);
 
+// The matcha check is big (37 MB), so it isn't fetched up front.
+// It is saved the first time a visitor opens Add photo.
+const CHECK = ["js/photo-check-worker.js",
+  ...["ort.mjs", "ort-wasm-simd-threaded.mjs", "ort.wasm", "tinyclip-22m.onnx", "descriptions.json"].map((file) => "check/" + file)];
+
 const address = (file) => new URL(file, registration.scope).href;
 const HOME = address("./");
-const allowed = new Set([...QUIZ, ...CARDS].map(address));
+const allowed = new Set([...QUIZ, ...CARDS, ...CHECK].map(address));
 
 const save = async (files) => (await caches.open(SAVED)).addAll(files.map((file) => new Request(address(file), { cache: "no-cache" })));
 

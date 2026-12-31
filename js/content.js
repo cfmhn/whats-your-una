@@ -29,6 +29,14 @@ const PHOTO_MESSAGES = {
   other: { line1: "Ooh, a",     line2: "plot twist!", caption: "cup of the day",  tip: "sift your powder first<br>for a smoother cup." },
 };
 
+// What the Your Cup screen says when the photo isn't a matcha drink or powder.
+// The app picks one at random, and never the same one twice in a row.
+const NOT_MATCHA_MESSAGES = [
+  { line1: "Cute, but",     line2: "not matcha.",  caption: "matcha not found",   tip: "show us your latte<br>or your powder." },
+  { line1: "Hmm, where's",  line2: "the matcha?",  caption: "missing: one matcha", tip: "put your cup in the middle<br>and try again." },
+  { line1: "Nice photo.",   line2: "No matcha.",   caption: "searching for green", tip: "got a latte or some<br>powder nearby?" },
+];
+
 // The line under the tea's description, picked by the Question 2 answer.
 // [tea] becomes the matched tea's name. "both" is "Depends on my mood".
 const DRINK_LINES = {

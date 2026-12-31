@@ -127,6 +127,10 @@ try {
     <p class="lead tip"><strong>Una tip:</strong> <span id="cup-tip">sift your powder first<br>for a smoother cup.</span></p>
     <button class="btn" data-go="craving"><span>Now, find my Una</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     <button class="link change" data-go="photo">Change photo</button>
+    <!-- Shown instead of the two above when the photo isn't a matcha. See js/photo-check.js -->
+    <button class="btn" id="cup-retry" data-go="photo" hidden><span>Change photo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button class="btn line" id="cup-promise" hidden>It is matcha, promise</button>
+    <button class="link change" id="cup-skip" hidden>Skip photo</button>
   </div>
   <div class="art">
     <figure class="print">
@@ -214,6 +218,7 @@ try {
 <script src="js/content.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/cup-whisk.js"></script>
+<script src="js/photo-check.js"></script>
 <script src="js/app.js"></script>
 <script src="js/magic.js"></script>
 <script src="js/opening.js"></script>

@@ -23,6 +23,8 @@ To see the phone layout, make the browser window narrow.
 | Colours | `css/una.css`, the `:root` line |
 | Sounds | `js/sound.js` |
 | Matcha dust: the trail and sparkles | `js/magic.js` |
+| Messages for a photo that isn't a matcha | `js/content.js`, `NOT_MATCHA_MESSAGES` |
+| How strict the matcha check is | `js/photo-check.js`, `ACCEPT_FROM` |
 | The moving matcha cup on Add photo | `js/cup-whisk.js` |
 | The whisking pearl | `images/pearl-*.webp` (layers), movement in `css/una.css` |
 | The stop-motion opening, and the paper between screens | `js/opening.js` |
@@ -37,7 +39,9 @@ To see the phone layout, make the browser window narrow.
 
 ## Good to know
 
-- **Photos stay on the visitor's device.** The app only checks how bright and how green the photo is, to pick a friendly message. The photo doesn't affect the tea.
+- **Photos stay on the visitor's device.** A small AI model in the browser checks that the photo shows a matcha drink or powder, and the app looks at how bright and how green it is, to pick a friendly message. The photo doesn't affect the tea.
+- **The matcha check never blocks anyone.** Visitors can always say "It is matcha, promise" or skip the photo. If the check can't load within 10 seconds, every photo is accepted. It needs Live Server or a real website to work.
+- **The check downloads about 37 MB once**, when a visitor opens Add photo. The files are in `check/`. The model is TinyCLIP by Microsoft (MIT licence), run by ONNX Runtime Web (MIT licence).
 - **Question 1 picks the tea.** Question 2 only changes the line under the tea's description.
 - **The share cards show "Find out at ..." only when `APP_LINK` has a link.** It needs Live Server or a real website to work.
 - **Share cards are pictures.** If you rename a tea, update its two cards in `images/share/` too.
